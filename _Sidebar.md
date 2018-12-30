@@ -12,6 +12,8 @@
     - [[DNN Efficiency|DNN-efficiency]]
     - [[TensorFlow Object Detection API|TensorFlow Object Detection API]]
     - [[Intel's Deep Learning Inference Engine backend|Intel's Deep Learning Inference Engine backend]]
+- [[OpenCV 4|Opencv4]]
+    - [[Graph API (G-API)|Graph-API]]
 - [[OpenCV 3|Opencv3]]
     - [[OpenCL optimizations|OpenCL-optimizations]]
     - [[CPU optimizations|CPU-optimizations-build-options]]
@@ -22,6 +24,7 @@
 - Development process
     - [[How to contribute|How_to_contribute]]
     - [[Coding style guide|Coding_Style_Guide]]
+    - [[Branches]]
     - [[Evolution Proposals|Evolution-Proposals]]
     - [[Contributors]]
     - Tech guides:
