@@ -7,6 +7,7 @@ h3. Leadership meeting
  * Grace Vesom
  * Vincent Rabaud
  * Stefano Fabri
+ * Satya Mallick
 
 
 Sometimes:
@@ -21,6 +22,7 @@ h3. Schedule
 
 h3. Notes
 
+*  [[2019]]
 *  [[2018]]
 *  [[2017]]
 *  [[2016]]
