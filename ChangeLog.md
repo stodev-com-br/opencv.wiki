@@ -2,6 +2,184 @@ OpenCV Change Logs
 ==================
 
 
+version:4.1.0
+-------------
+
+*April, 2019*
+
+Spring update for OpenCV 4.x has been released.
+
+Highlights of this release:
+
+![](images/dnn.png)
+
+- DNN module:
+
+    - Reduced peak memory consumption for some models up to 30%.
+    - Inference Engine
+        - Inference Engine 2018R3 is now a minimal supported version of IE.
+        - Myriad X (Intel&reg; Neural Compute Stick 2) is now supported and tested.
+        - Automatic IR network reshaping for different inputs.
+        - Improved samples to work with models from [OpenVINO Open Model Zoo](https://github.com/opencv/open_model_zoo)
+    - New networks from TensorFlow Object Detection API: Faster-RCNNs, SSDs and Mask-RCNN with dilated convolutions, FPN SSD
+
+
+![](images/speed.jpg)
+
+-   Performance improvements:
+
+    - More optimization using AVX2 instruction set.
+    - Automatic runtime dispatching is available for large set of functions from `core` and `imgproc` modules.
+
+![](images/android_ocv_small.png)
+
+- Android support:
+    - VideoCapture C++ interface supports [Android Media NDK (21+) video I/O file capture back-end](https://github.com/opencv/opencv/pull/14005)
+
+![](images/github2.png)
+
+- And many other great patches from OpenCV community:
+
+    - [Matplotlib Perceptually Uniform Sequential colormaps](https://github.com/opencv/opencv/pull/13587)
+    - [Add keypoints matching visualization for real-time pose estimation tutorial](https://github.com/opencv/opencv/pull/13835)
+    - [Add Hand-Eye calibration methods](https://github.com/opencv/opencv/pull/13880)
+    - [Java: improved support for multidimensional arrays (Mat)](https://github.com/opencv/opencv/pull/13956)
+    - [Dynamically loaded videoio backends (FFmpeg, GStreamer)](https://github.com/opencv/opencv/pull/13677)
+    - opencv_contrib: [Robust local optical flow (RLOF) implementations](https://github.com/opencv/opencv_contrib/pull/1940)
+    - opencv_contrib: [Implementation of Quasi Dense Stereo algorithm](https://github.com/opencv/opencv_contrib/pull/1941)
+    - opencv_contrib: [New module: Image Quality Analysis (IQA) API](https://github.com/opencv/opencv_contrib/pull/1990)
+    - opencv_contrib: [BRISQUE No Reference Image Quality Assessment (IQA) API](https://github.com/opencv/opencv_contrib/pull/2015)
+
+
+### Contributors
+
+<details>
+<summary>opencv (77 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.0.1..4.1.0
+   118	Alexander Alekhin
+    32	Dmitry Kurtaev
+    16	Vitaly Tuzov
+    13	Maksim Shabunin
+    11	Namgoo Lee
+     9	Rostislav Vasilikhin
+     7	Quentin Chateau
+     6	Sayed Adel
+     6	smirnov-alexey
+     5	Alexander Nesterov
+     5	Alexey Smirnov
+     5	LaurentBerger
+     4	Giles Payne
+     4	Pavel Rojtberg
+     3	Andrey Golubev
+     3	Brad Kelly
+     3	Liubov Batanina
+     3	Ruslan Garnov
+     3	berak
+     3	catree
+     2	Christoph Rackwitz
+     2	Kohei Yoshida
+     2	Lee Jaehwan
+     2	Pedro Ferreira da Costa
+     2	Stefan Dragnev
+     2	Suleyman TURKMEN
+     2	Wu Zhiwen
+     2	klemens
+     2	npochhi
+     2	zuoshaobo
+     1	103yiran
+     1	AKAMath
+     1	Adrian Renner
+     1	AnastasiaaSenina
+     1	Arnaud Brejeon
+     1	Augusto Fraga Giachero
+     1	Ayush Pandey
+     1	BALACHANDAR S
+     1	Bharat123Rox
+     1	CUI Hao (Lab)
+     1	Christopher N. Hesse
+     1	David Carlier
+     1	Easton Liu
+     1	ExpandingDev
+     1	George Wilson
+     1	Gregor Mittag
+     1	Hannah McLaughlin
+     1	Jaewoo Song
+     1	Jim Zhou
+     1	JoeHowse
+     1	Josh Veitch-Michaelis
+     1	Juha Reunanen
+     1	Kangning Song
+     1	Lindsay Roberts
+     1	Lubov Batanina
+     1	Lucas Towers
+     1	Matthew K. Gumbel
+     1	Nicolae Rosia
+     1	Oleh
+     1	Otto Seiskari
+     1	Pierre Chatelier
+     1	RAJKIRAN NATARAJAN
+     1	Rajkiran Natarajan
+     1	Ramez Rafla
+     1	Raphael Graf
+     1	Richard Veale
+     1	Scott Ramsby
+     1	Thang Tran
+     1	Thomas Peters
+     1	WuZhiwen
+     1	atinfinity
+     1	cftang
+     1	iPanda
+     1	mehlukas
+     1	rpici
+     1	winice
+     1	x3lif
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (22 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.0.1..4.1.0
+     8  Namgoo Lee
+     4  Pavel Rojtberg
+     3  Alexander Alekhin
+     3  clunietp
+     2  Hamdi Sahloul
+     2  Maksim Shabunin
+     2  Raphael Graf
+     1  Charles Taylor
+     1  Dimitrios Psychogyios
+     1  Dmitry Kurtaev
+     1  JoeHowse
+     1  Julian Seuffert
+     1  Richard Veale
+     1  Sreejith S
+     1  Ted Steiner
+     1  Tomoaki Teshima
+     1  berak
+     1  iindovina
+     1  kushashwa ravi shrimali
+     1  shimat
+     1  tsenst
+     1  utkarshg6
+```
+
+</details>
+
+
+
+version:3.4.6
+-------------
+
+*April, 2019*
+
+OpenCV 3.4.6 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.1.0.
+
+
 
 version:4.0.1
 -------------
@@ -643,9 +821,9 @@ OpenCV 3.4.1 has been just released, with further extended _dnn_ module, multipl
 
 - SSD-based models trained and retrained in [TensorFlow Object Detection API](https://github.com/tensorflow/models/tree/master/research/object_detection) can be easier imported by a single invocation of [python script](https://github.com/opencv/opencv/blob/master/samples/dnn/tf_text_graph_ssd.py) making a text graph representation. Read a [wiki page](https://github.com/opencv/opencv/wiki/TensorFlow-Object-Detection-API) for details.
 
-- Performance of pthreads backend of `cv::parallel_for_()` (which is used by default on Linux/Android, unless you installed TBB or chose OpenMP) has been greatly improved on many core machines, in particular 10-core Core i9. That let us to increase performance of DNN inference quite significantly (up to 6x) on such machines. 
+- Performance of pthreads backend of `cv::parallel_for_()` (which is used by default on Linux/Android, unless you installed TBB or chose OpenMP) has been greatly improved on many core machines, in particular 10-core Core i9. That let us to increase performance of DNN inference quite significantly (up to 6x) on such machines.
 
-- OpenCL backend has been expanded to cover more layers. The layer fusion has also been improved to increase the speed even further. It shall be reminded that in order to enable OpenCL backend (if it's available on the host machine) one should call the method `my_dnn_net.setPreferableTarget(cv::dnn::DNN_TARGET_OPENCL)` before the inference, where `my_dnn_net` is the network loaded using `cv::dnn::readNetFromCaffe()`, `cv::dnn::readNetFromTensorFlow()` etc. 
+- OpenCL backend has been expanded to cover more layers. The layer fusion has also been improved to increase the speed even further. It shall be reminded that in order to enable OpenCL backend (if it's available on the host machine) one should call the method `my_dnn_net.setPreferableTarget(cv::dnn::DNN_TARGET_OPENCL)` before the inference, where `my_dnn_net` is the network loaded using `cv::dnn::readNetFromCaffe()`, `cv::dnn::readNetFromTensorFlow()` etc.
 
 - Several bugs in various layers have been fixed; in particular, SSD priors are now computed slightly differently so that we can more accurate bounding boxes when running SSD on variable-size images.
 
@@ -820,11 +998,11 @@ opencv_dnn has been further improved and extended:
 
 ![](images/rtfm.png)
 
--   Now the [reference guide](https://docs.opencv.org/master/) includes function/method prototypes for the Python bindings, e.g. type "convexHull" in the search field and you will see the C++ declaration and the Python wrapper spec below. That was another GSoC 2017 project. Big thanks to Cartucho and Vincent Rabaud. 
+-   Now the [reference guide](https://docs.opencv.org/master/) includes function/method prototypes for the Python bindings, e.g. type "convexHull" in the search field and you will see the C++ declaration and the Python wrapper spec below. That was another GSoC 2017 project. Big thanks to Cartucho and Vincent Rabaud.
 -   [Excellent tutorial](https://docs.opencv.org/3.4.0/d9/dab/tutorial_homography.html) on how to compute and use homography matrix in OpenCV has been added. Big thanks to Catree.
 -   [The guide](https://github.com/opencv/opencv/wiki/MediaSDK-encode-decode-backend) on how to use OpenCV with Intel Media SDK in order to get hardware-accelerated video decoding/encoding has been written by Maksim Shabunin.
 -   [Another guide](https://github.com/opencv/opencv/wiki/Profiling-OpenCV-Applications) has been added a few months ago by Alexander Alekhin, but was not mentioned before, on how to profile OpenCV-based applications using Intel Tracing Technology tool.
--   Quite comprehensive set of [tutorials](https://docs.opencv.org/master/d5/d10/tutorial_js_root.html) on how to use OpenCV within a browser (via javascript bindings) has been created during GSoC 2017 
+-   Quite comprehensive set of [tutorials](https://docs.opencv.org/master/d5/d10/tutorial_js_root.html) on how to use OpenCV within a browser (via javascript bindings) has been created during GSoC 2017
 
 ![](images/github2.png)
 
@@ -942,7 +1120,7 @@ OpenCV 3.3.1 with extended dnn module, most of GSoC 2017 results integrated and 
 ![](images/gsoc.png)
 
 Results of several GSoC 2017 projects have been integrated:
-  
+
   - multi-language (e.g. C++/Python/Java) tutorials by João Cartucho, mentored by Vincent Rabaud
   - AKAZE acceleration by Jiri Horner, mentored by Bence Magyar
   - End-to-end text detection and recognition by Suman Kumar Ghosh, mentored by Prasanna Krishnasamy
@@ -951,7 +1129,7 @@ Results of several GSoC 2017 projects have been integrated:
 
 One of GSoC 2017 projects that deserves a dedicated section in the change log:
 
-- Javascript interface to OpenCV (via Emscripten technology) and interactive Web-based OpenCV tutorials by Gang Song and Congxiang Pan. This small yet powerful team was supervised by Sajjad Taheri, Ningxin Hu and Mohammad R Haghighat. 
+- Javascript interface to OpenCV (via Emscripten technology) and interactive Web-based OpenCV tutorials by Gang Song and Congxiang Pan. This small yet powerful team was supervised by Sajjad Taheri, Ningxin Hu and Mohammad R Haghighat.
 
 ![](images/dnn.png)
 
