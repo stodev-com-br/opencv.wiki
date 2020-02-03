@@ -3,6 +3,14 @@ The OpenCV Coding Style Guide
 
 The document is a short guide on code style, used in OpenCV. The core libraries (`core`, `imgproc`, etc) are written in C++, so the document concerns only the C++ code style.
 
+General Comments about Writing OpenCV code
+------------------------------------------
+
+-  The code should be written C++ 11. When the patch is prepared for OpenCV 2.4.x or 3.4.x, use C++ 98.
+-  The code should be cross-platform. Try to minimize or eliminate completely the platform-specific details, especially in the header files.
+-  If your patch for OpenCV is based on some source code from Internet, please, pay attention to and respect the license. In particular, check that it's not GPL or LGPL. Check that it's not "for research purpose only" license. Check that the source code, supplied documentation, README, or the referenced papers with algorithm description do not mention any patents.
+-  If your patch modifies existing files, please, try to minimize your patch as much as possible. Do not reformat existing code, do not do other stylistic changes. If the intent is to fix a bug or add a new small feature, just do exactly that.
+
 Files
 -----
 
@@ -183,7 +191,7 @@ To achieve these goals we create separate interface and implementation. Interfac
 
 - As long as the public interface is not modified, changes are fine.
 - If public interface should be changed, but it was not included in any official public release yet, changes are fine.
-- If public interface should be changed and it have been release it should be done in a way preserving source compatibility. If it is not possible, new interface should be created:
+- If you want to expose a new extended algorithm, it should be done in a way to preserve the source-level compatibility. Create a new interface on top of the existing one, and provide another `create` function to instantiate your algorithm:
 
   ```.cpp
   namespace cv {
@@ -195,6 +203,7 @@ To achieve these goals we create separate interface and implementation. Interfac
       // more properties ...
       virtual void setNPyramidLevels(int nlevels) = 0;
       virtual double getNPyramidLevels() const = 0;
+      // create your algorithm; the implementation is completely hidden, as usual
       static Ptr<MyPyrStereoMatcher> create( ... );
   };
 
@@ -284,3 +293,57 @@ Implementing tests
 - Avoid `using namespace std`. Use `std::` if necessary (common types are imported into `opencv_test` namespace).
 - Don't use `std::tr1` namespace.
 - Don't include OpenCV headers for `core`/`imgproc`/`highgui` modules. These headers are included by `ts.hpp`.
+
+
+Python samples
+--------------
+
+Python samples can be executed in two modes:
+- standalone
+- throught `demo.py`. This helper script imports samples .py files (one file per sample)
+
+Please follow this template for OpenCV samples on Python:
+
+```.py
+#!/usr/bin/env python
+
+'''
+Brief description (what is demostrated).
+Usage example, parameters
+'''
+
+# Python 2/3 compatibility
+from __future__ import print_function
+
+import numpy as np
+import cv2 as cv
+
+import sys
+
+
+def main():
+    # use sys.argv to parse arguments
+    # ...
+
+
+if __name__ == '__main__':
+    print(__doc__)
+    main()
+    cv.destroyAllWindows()
+
+```
+
+If you need to store global variables (using UI callbacks), then it is better to add application class and store them there:
+
+
+```.py
+class App():
+
+    def run(self):
+        # ... use "self.tuned_parameter" instead of global variable
+
+if __name__ == '__main__':
+    print(__doc__)
+    App().run()
+    cv.destroyAllWindows()
+```

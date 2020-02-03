@@ -2,6 +2,386 @@ OpenCV Change Logs
 ==================
 
 
+version:4.2.0
+-------------
+
+*December, 2019*
+
+New Year's update for OpenCV 4.x has been released.
+
+Highlights of this release:
+
+![](images/dnn.png)
+
+- DNN module:
+
+    - Integrated GSoC project with CUDA backend: [#14827](https://github.com/opencv/opencv/pull/14827)
+
+    - Intel® Inference Engine backend ( [OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) ):
+
+      - support for nGraph OpenVINO API (preview / experimental): [#15537](https://github.com/opencv/opencv/pull/15537)
+
+![](images/gapi.png)
+
+- G-API module:
+
+    - Enabled in-graph inference: [#15090](https://github.com/opencv/opencv/pull/15090). Now G-API can express more complex hybrid CV/DL algorithms;
+
+      - Intel® Inference Engine backend is the only available now, support for DNN module will be added in the future releases.
+
+    - Extended execution model with streaming support: [#15216](https://github.com/opencv/opencv/pull/15216). Decoding, image processing, inference, and post-processing are now pipelined efficiently when processing a video stream with G-API.
+
+    - Added tutorials covering these new features: [Face analytics pipeline](https://docs.opencv.org/4.2.0/d8/d24/tutorial_gapi_interactive_face_detection.html) and a sample [Face beautification algorithm](https://docs.opencv.org/4.2.0/d4/d48/tutorial_gapi_face_beautification.html).
+
+![](images/speed.jpg)
+
+- Performance improvements:
+
+    - SIMD intrinsics: `StereoBM`/`StereoSGBM` algorithms, `resize`, `integral`, `flip`, `accumulate` with mask, `HOG`, `demosaic`, `moments`
+
+    - Muti-threading: `pyrDown`
+
+
+![](images/github2.png)
+
+- And many other great patches from OpenCV community:
+
+    - VideoCapture: video stream extraction (demuxing) through FFmpeg backend.
+
+    - VideoCapture: `waitAny()` API for camera input multiplexing (Video4Linux through poll() calls).
+
+    - (opencv_contrib) new algorithm Rapid Frequency Selective Reconstruction (FSR): [#2296](https://github.com/opencv/opencv_contrib/pull/2296) + [tutorial](https://docs.opencv.org/4.2.0/dc/d2f/tutorial_xphoto_inpainting.html).
+
+    - (opencv_contrib) RIC method for sparse match interpolation: [#2367](https://github.com/opencv/opencv_contrib/pull/2367).
+
+    - (opencv_contrib) LOGOS features matching strategy: [#2383](https://github.com/opencv/opencv_contrib/pull/2383).
+
+- Breaking changes:
+
+    - Disabled constructors for legacy C API structures.
+
+    - Implementation of Thread Local Storage (TLS) has been improved to release data from terminated threads. API has been changed.
+
+    - Don't define unsafe CV_XADD implementation by default.
+
+    - Python conversion rules of passed arguments will be updated in next releases: [#15915](https://github.com/opencv/opencv/pull/15915).
+
+
+### Contributors
+
+<details>
+<summary>opencv (80 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.1.2..4.2.0
+    77  Alexander Alekhin
+    12  Dmitry Kurtaev
+     7  Dmitry Matveev
+     7  Maksim Shabunin
+     5  Chip Kerchner
+     5  Yashas Samaga B L
+     5  atalaman
+     4  Anna Khakimova
+     4  Steve Nicholson
+     4  Vitaly Tuzov
+     4  YashasSamaga
+     4  cudawarped
+     3  Igor Murzov
+     3  Liubov Batanina
+     3  Lubov Batanina
+     3  Oleg Alexandrov
+     3  TH3CHARLie
+     2  Brian Wignall
+     2  ChipKerchner
+     2  Everton Constantino
+     2  Nikita Shulga
+     2  Orest Chura
+     2  OrestChura
+     2  Paul Murphy
+     2  Pinaev Danil
+     2  RAJKIRAN NATARAJAN
+     2  Ruslan Garnov
+     2  Sajarin
+     2  Sebastián Gurin
+     2  Vadim Levin
+     2  berak
+     2  shimat
+     1  Adam Gyarmati
+     1  Adam Rankin
+     1  Alexander Smorkalov
+     1  André Lippok
+     1  Anton Potapov
+     1  CJ Smith
+     1  Christoph Bachhuber
+     1  Ciprian Alexandru Pitis
+     1  Collin Brake
+     1  Diego
+     1  Dimitri Gerin
+     1  Dizhenin Vlad
+     1  Dmitry Budnikov
+     1  Fei Wu
+     1  Gael Colas
+     1  Giles Payne
+     1  JamesNewton
+     1  Lorenzo Lucignano
+     1  Manjunath Bhat
+     1  Maxim Pashchenkov
+     1  Natsu
+     1  Paul E. Murphy
+     1  Pavel Grunt
+     1  Pádraig Brady
+     1  Rajkiran Natarajan
+     1  SSE4
+     1  Sebastien Wybo
+     1  Sebastián Gurín
+     1  Talamanov, Anatoliy
+     1  Tatsuro Shibamura
+     1  Xuanda Yang
+     1  Yashas
+     1  antalzsiroscandid
+     1  anton-potapov
+     1  catree
+     1  clunietp
+     1  collin
+     1  collinbrake
+     1  czgdp1807
+     1  float13
+     1  jasjuang
+     1  jeffeDurand
+     1  mcellis33
+     1  nick black
+     1  sajarindider
+     1  thebhatman
+     1  ysy
+     1  yuriyluxriot
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (26 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.1.2..4.2.0
+    10  Alexander Alekhin
+     7  Pavel Rojtberg
+     4  cudawarped
+     3  Suleyman TURKMEN
+     2  Brian Wignall
+     2  Gagandeep Singh
+     2  Lizeth Huertas
+     2  Pavel Grunt
+     2  catree
+     2  czgdp1807
+     1  Adam Rankin
+     1  Apoorv Goel
+     1  Deni
+     1  Gael Colas
+     1  Josh Chien
+     1  LE GARREC Vincent
+     1  Nikita Shulga
+     1  RAJKIRAN NATARAJAN
+     1  Steve Nicholson
+     1  Tobias Senst
+     1  ab-dragon
+     1  anna
+     1  huangqinjin
+     1  jeffeDurand
+     1  kokerf
+     1  si40wiga
+```
+
+</details>
+
+
+
+version:3.4.9
+-------------
+
+*December, 2019*
+
+OpenCV 3.4.9 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.2.0.
+
+
+
+version:4.1.2
+-------------
+
+*October, 2019*
+
+Fall update for OpenCV 4.x has been released.
+
+Highlights of this release:
+
+![](images/dnn.png)
+
+- DNN module:
+
+    - Intel® Inference Engine backend (OpenVINO™):
+      - 2019R3 has been supported
+      - Support modern IE Core API
+      - New approach for custom layers management. Now all the OpenCV layers fallbacks are implemented as IE custom layers which helps to improve efficiency due less graph partitioning.
+
+    - High-level API which introduces `dnn::Model` class and set of task-specific classes such `dnn::ClassificationModel`, `dnn::DetectionModel`, `dnn::SegmentationModel`. It supports automatic pre- and post-processing for deep learning networks.
+
+
+![](images/speed.jpg)
+
+- Performance improvements and platforms support:
+
+    - MSA SIMD implementation has been contributed for MIPS platforms: https://github.com/opencv/opencv/pull/15422
+    - OpenCV.js optimization (threading and SIMD as part of GSoC project): https://github.com/opencv/opencv/pull/15371
+    - More optimizations using SIMD intrinsics: dotProd, FAST corners, HOG, LK pyramid (VSX), norm, warpPerspective, etc
+    - Fixed detection of Cascade Lake CPUs
+
+
+![](images/github2.png)
+
+- And many other great patches from OpenCV community:
+
+    - GUI: support topmost window mode (Win32/COCOA): https://github.com/opencv/opencv/pull/14872
+    - Java: fix Mat.toString() for higher dimensions: https://github.com/opencv/opencv/pull/15181
+    - Implementation of colormap "Turbo" https://github.com/opencv/opencv/pull/15388
+    - QR-Code detection accuracy improvement: https://github.com/opencv/opencv/pull/15356
+    - GSoC: Add learning-based super-resolution module: https://github.com/opencv/opencv_contrib/pull/2229 and https://github.com/opencv/opencv_contrib/pull/2231
+    - Detection accuracy improvement of the white marker aruco corners: https://github.com/opencv/opencv_contrib/pull/2236
+    - Added pattern generator tool for aruco: https://github.com/opencv/opencv_contrib/pull/2250
+    - and special thanks to [@sturkmen72](http://github.com/sturkmen72) for improving and cleaning up code of samples/tutorials
+
+- Breaking changes:
+
+    - fixed values thresholding accuracy in calcHist()
+
+
+### Contributors
+
+<details>
+<summary>opencv (74 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.1.1..4.1.2
+    55  Alexander Alekhin
+    18  Dmitry Kurtaev
+    16  Maksim Shabunin
+     8  Vitaly Tuzov
+     7  Paul E. Murphy
+     6  Andrey Golubev
+     6  Lubov Batanina
+     5  Suleyman TURKMEN
+     4  AsyaPronina
+     4  luz.paz
+     3  Anton Potapov
+     3  Chip Kerchner
+     3  ChipKerchner
+     3  Sebastián Gurin
+     3  smirnov-alexey
+     2  Braedy Kuzma
+     2  Dmitry Budnikov
+     2  Hugo Lindström
+     2  John Smith
+     2  Marcin Tolysz
+     2  Talamanov, Anatoliy
+     2  TheGoddessInari
+     2  Tomoaki Teshima
+     2  Victor Romero
+     2  Zyrin
+     2  atinfinity
+     2  dab0bby
+     2  ilbalance
+     1  APrigarina
+     1  Alexey Smirnov
+     1  Andrew Ryrie
+     1  Brandon
+     1  Daniel Kapusi
+     1  David Carlier
+     1  Diego
+     1  Dmitry Matveev
+     1  Douwe Gelling
+     1  Elms
+     1  Everton Constantino
+     1  Evgeny Latkin
+     1  Giles Payne
+     1  Ilya Lavrenov
+     1  Jaime
+     1  Jake Howard
+     1  Kazuma Furuhashi
+     1  LaurentBerger
+     1  Mark Harfouche
+     1  Martti Laine
+     1  Matt Bennett
+     1  Matthias Gehre
+     1  OrestChura
+     1  Philippe FOUBERT
+     1  Pinaev Danil
+     1  Prakhar Varshney
+     1  Rosen Penev
+     1  Sayed Adel
+     1  Sean McBride
+     1  Sebastián Gurín
+     1  Thang Tran
+     1  Vishal Chiluka
+     1  Wenzhao Xiang
+     1  Wise86
+     1  andrey-golubev
+     1  ann
+     1  berak
+     1  collin
+     1  craterkamath
+     1  dcouwenh
+     1  fishjam
+     1  huihut
+     1  mipsopen-fwu
+     1  takacsd
+     1  xitong
+     1  yaohai [姚海]
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (24 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.1.1..4.1.2
+     4  Alexander Alekhin
+     2  Maksim Shabunin
+     2  Marcin Tolysz
+     2  Tomoaki Teshima
+     1  Daniel Canelhas
+     1  Fanny Monori
+     1  Geert Willems
+     1  Graham Reeves
+     1  Josh Chien
+     1  Moeed
+     1  Nicolas Abril
+     1  Nuzhny007
+     1  Paul Debus
+     1  Rajkiran Natarajan
+     1  SSE4
+     1  Suleyman TURKMEN
+     1  Tobias Senst
+     1  Vishal Bhaskar Chiluka
+     1  Xavier Weber
+     1  adilfaqah
+     1  berak
+     1  clunietp
+     1  kqwyf
+     1  lizeth huertas
+```
+
+</details>
+
+
+
+version:3.4.8
+-------------
+
+*October, 2019*
+
+OpenCV 3.4.8 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.1.2.
+
+
+
 version:4.1.1
 -------------
 
