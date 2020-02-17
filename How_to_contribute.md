@@ -67,7 +67,6 @@ Testing and merging pull requests
 
 [[images/opencv-pr-flow.png]]
 
-
 Happy End
 ---------
 
