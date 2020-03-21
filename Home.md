@@ -6,6 +6,7 @@ General resources
 
 - :globe_with_meridians: [Official site](https://opencv.org/) - read about the library, subscribe to the [news](https://opencv.org/news.html), browse [releases](https://opencv.org/releases.html) and study the [license](https://opencv.org/license.html)
 
+- :question: [FAQ](FAQ) list of frequently asked questions and answers  moderated by the core team
 - :speech_balloon: [Q&A forum](http://answers.opencv.org) - ask questions and share your knowledge by answering others' questions
 
 - :books: [Documentation](https://docs.opencv.org/):
@@ -19,7 +20,7 @@ General resources
 Development
 -----------
 
-- **[[:computer: :camera: OpenCV GSoC Ideas List 2019 :computer: :movie_camera:  | GSoC_2019]]**
+- **[[:computer: :camera: OpenCV GSoC Ideas List 2020 :computer: :movie_camera:  | GSoC_2020]]**
 
 - Repositories:
     - [opencv](https://github.com/opencv/opencv) - main repository, contains core types and functions, stable algorithms, build scripts and tools
