@@ -1,9 +1,236 @@
 OpenCV Change Logs
 ==================
 
-<details>
 
-<summary>Coming soon... 4.3.0 / 3.4.10</summary>
+version:4.4.0
+-------------
+
+*July, 2020*
+
+Summer update for OpenCV 4.x has been released :sunny:
+
+
+Highlights of this release:
+
+- SIFT (Scale-Invariant Feature Transform) algorithm has been moved to the main repository (patent on SIFT is expired)
+
+![](images/dnn.png)
+
+- DNN module:
+
+    - Improved layers / activations / supported more models:
+
+      - State-of-art Yolo v4 Detector: [#17148](https://github.com/opencv/opencv/issues/17148). Disabled per-layer NMS for `[yolo]` layers (Yolo v3 and Yolo v4) as incorrect - use `cv::dnn::NMSBoxes` over all the detections.
+
+      - ONNX: Add support for Resnet_backbone (Torchvision) [#16887](https://github.com/opencv/opencv/pull/16887)
+
+      - EfficientDet models support: [#17384](https://github.com/opencv/opencv/pull/17384)
+
+    - New samples / demos:
+
+      - add text recognition sample: [C++](https://github.com/opencv/opencv/pull/16941) / [Python](https://github.com/opencv/opencv/pull/16955)
+
+      - FlowNet2 optical flow: [#16575](https://github.com/opencv/opencv/pull/16575)
+
+    - Intel® Inference Engine backend ( [OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) ):
+
+      - added support for OpenVINO 2020.3 LTS / 2020.4 releases
+
+      - support of NN Builder API is planned for removal in the next release
+
+    - Many fixes and optimizations in CUDA backend (thanks to [@YashasSamaga](https://github.com/YashasSamaga)): [PRs](https://github.com/opencv/opencv/pulls?q=is%3Apr+label%3A%22category%3A+dnn%22+cuda+milestone%3A4.4.0)
+
+
+![](images/gapi.png)
+
+- G-API module:
+
+    - Introduced a new API for stateful kernels in OpenCV backend: `GAPI_OCV_KERNEL_ST`. Stateful kernels preserve their state among the individual graph executions (in the standard more) or among the video frames of the stream (in the streaming mode).
+    - Introduced more video-oriented operations in G-API: `goodFeaturesToTrack`, `buildOpticalFlowPyramid`, `calcOpicalFlowPyrLK`.
+    - Added few more image processing kernels: Laplacian and bilateral filters.
+    - Fixed a potential crash in G-API's OpenCL backend.
+
+
+![](images/github2.png)
+
+- And many other great contributions from OpenCV community, including, but not limited to:
+
+    - [Obj-C / Swift bindings](https://medium.com/@gilespayne/opencv-4-4-lands-with-out-of-the-box-support-for-swift-and-objective-c-cdf3904066f1): [#17165](https://github.com/opencv/opencv/pull/17165)
+
+    - (opencv_contrib) Julia bindings as part of ongoing GSoC project: [#2547](https://github.com/opencv/opencv_contrib/pull/2547)
+
+    - (opencv_contrib) BIMEF: A Bio-Inspired Multi-Exposure Fusion Framework for Low-light Image Enhancement: [#2448](https://github.com/opencv/opencv_contrib/pull/2448)
+
+    - Enable Otsu thresholding for CV_16UC1 images: [#16640](https://github.com/opencv/opencv/pull/16640)
+
+    - Add Stroke Width Transform algorithm for Text Detection: [#2464](https://github.com/opencv/opencv_contrib/pull/2464)
+
+- Planned migration on Apache 2 license for next releases [OE-32](https://github.com/opencv/opencv/wiki/OE-32.--Change-OpenCV-License-to-Apache-2) [#17491](https://github.com/opencv/opencv/issues/17491)
+
+
+
+### Contributors
+
+<details>
+<summary>opencv (105 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.3.0..4.4.0
+    78  Alexander Alekhin
+    19  Dmitry Kurtaev
+    19  Liubov Batanina
+    19  Maksim Shabunin
+    19  Tomoaki Teshima
+    15  YashasSamaga
+    11  Pierre-Emmanuel Viel
+     9  Anton Potapov
+     8  Alexander Smorkalov
+     8  Dmitry Matveev
+     8  Giles Payne
+     8  Ilya Lavrenov
+     6  Vadim Pisarevsky
+     5  Daniel Mallia
+     5  Ruslan Garnov
+     4  Woody Chow
+     4  Yosshi999
+     4  cyy
+     3  Boubacar
+     3  Dmitry Budnikov
+     3  Ganesh Kathiresan
+     3  Maxim Pashchenkov
+     3  Paul Jurczak
+     3  Vadim Levin
+     3  Yashas Samaga B L
+     3  pemmanuelviel
+     2  AshihsKrShrivastava
+     2  Chris Ballinger
+     2  Ilya Churaev
+     2  Jan Lebert
+     2  Michal W. Tarnowski
+     2  Namgoo Lee
+     2  Nesterov Alexander
+     2  Orest Chura
+     2  OrestChura
+     2  Philippe FOUBERT
+     2  Pinaev Danil
+     2  Suleyman TURKMEN
+     2  jsxyhelu
+     1  Adam Fowles
+     1  Alanli
+     1  Aleksandr Pertovskiy
+     1  Alex Cohn
+     1  Alex Studer
+     1  Anastasiya
+     1  Anatoliy Talamanov
+     1  AsyaPronina
+     1  Bao "Mantle" Rong
+     1  Ben
+     1  Ben Li
+     1  Christoph
+     1  Conrad Poelman
+     1  Egor Pugin
+     1  Fernando Martin
+     1  GFleishman
+     1  Gourav Roy
+     1  Hannes Achleitner
+     1  Heritier Kinke
+     1  HowardsPlayPen
+     1  Jan Tojnar
+     1  Jason Martin
+     1  Jessica Wong
+     1  Josh Bradley
+     1  Ken Shirriff
+     1  Martin Nowak
+     1  Mehdi Zakaria Benadel
+     1  Meng Wang
+     1  NesQl
+     1  Nicolas Roduit
+     1  Nikita Shulga
+     1  Ningxin Hu
+     1  Pierre Chatelier
+     1  Polina Smolnikova
+     1  QIU Xiaochen
+     1  R-penguins
+     1  Rasmus
+     1  Rasmus Diederichsen
+     1  Rui Hou
+     1  Satya Mallick
+     1  Sauhaarda Chowdhuri
+     1  Smirnov Alexey
+     1  Vahid Nikoofard
+     1  Vitaly Tuzov
+     1  Xiping Yan
+     1  YourButterfly
+     1  Yuriy Obukh
+     1  ab-dragon
+     1  albert-github
+     1  ashishiva3@gmail.com
+     1  berak
+     1  dev-tronifier
+     1  dmallia17
+     1  hn-88
+     1  jackson0223
+     1  jasonKercher
+     1  jshiwam
+     1  jumostedu
+     1  mehlukas
+     1  okamotoR
+     1  shijiayuan
+     1  shimat
+     1  spectralio
+     1  tpoisonooo
+     1  tweenietomatoes
+     1  woody.chow
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (27 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.3.0..4.4.0
+     9  Tomoaki Teshima
+     6  Alexander Alekhin
+     6  Pavel Rojtberg
+     3  Paul Jurczak
+     2  Amy Tabb
+     2  Archit Rungta
+     2  Daniel Mallia
+     2  Namgoo Lee
+     2  Vishal Chiluka
+     2  catree
+     2  shimat
+     1  Ajit Pant
+     1  Akash Sharma
+     1  Devansh Batra
+     1  Jan Sellner
+     1  John Forrest
+     1  K Yasaswi Sri Chandra Gandhi
+     1  MaKaNu
+     1  Maksim Shabunin
+     1  Oded Green
+     1  QIU Xiaochen
+     1  Vadim Pisarevsky
+     1  Xavier Weber
+     1  archit120
+     1  berak
+     1  nosajthenitram
+     1  unknown
+```
+
+</details>
+
+
+
+version:3.4.11
+-------------
+
+*July, 2020*
+
+OpenCV 3.4.11 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.4.0.
+
+
 
 version:4.3.0
 -------------
@@ -42,7 +269,7 @@ Highlights of this release:
 
     - OPEN AI LAB team submitted the [patch](https://github.com/opencv/opencv/pull/16724) that accelerates OpenCV DNN on ARM using their Tengine library:
 
-       ![](images/tengine_speed.png)
+       ![](images/tengine_speed_upd.png)
 
       Here are the [installation instructions](https://github.com/opencv/opencv/wiki/Tengine-based-acceleration)
 
@@ -50,7 +277,10 @@ Highlights of this release:
 
 - G-API module:
 
-    - **TBD**
+    - Introduced a new graph-level data type [`GOpaque<T>`](https://github.com/opencv/opencv/blob/4.3.0/modules/gapi/test/gapi_opaque_tests.cpp#L112). This type can be used to pass arbitrary user data types between G-API nodes in the graph (supported for CPU/OpenCV backend only).
+    - Introduced a way to declare G-API CPU (OpenCV) kernels in-place ([example](https://github.com/opencv/opencv/blob/4.3.0/modules/gapi/test/gapi_sample_pipelines.cpp#L361));
+    - Added a new sample "Privacy masking camera", combining Deep Learning with traditional Image Processing ([link](https://github.com/opencv/opencv/blob/4.3.0/modules/gapi/samples/privacy_masking_camera.cpp))
+    - Added more operations in the default library: WarpAffine, WarpPerspective, NV12toGray.
 
 
 ![](images/speed.jpg)
@@ -59,7 +289,7 @@ Highlights of this release:
 
     - [IPP](https://software.intel.com/en-us/ipp)-ICV library with CPU optimizations has been [updated](https://github.com/opencv/opencv/pull/16639) to version 2020.0.0 Gold
 
-    - SIMD intrinsics: `integral`, `resize`
+    - SIMD intrinsics: `integral`, `resize`, (opencv_contrib) RLOF implementation [#2476](https://github.com/opencv/opencv_contrib/pull/2476)
 
 
 ![](images/github2.png)
@@ -74,15 +304,19 @@ Highlights of this release:
 
     - core: improved getNumberOfCPUs(): [#16268](https://github.com/opencv/opencv/issues/16268#issuecomment-578432066)
 
-    - imgproc: new algorithm HOUGH_GRADIENT_ALT is added to HoughCircles() function [#16561](https://github.com/opencv/opencv/pull/16561). It has much better recall and precision 
+    - imgproc: new algorithm HOUGH_GRADIENT_ALT is added to HoughCircles() function [#16561](https://github.com/opencv/opencv/pull/16561). It has much better recall and precision
 
       ![](images/new_hough_circles.jpg)
 
-    - highgui(Qt): add Copy to clipboard: [#16677](https://github.com/opencv/opencv/pull/16677)
+    - imgcodecs: added initial support for OpenJPEG library (version 2+): [#16494](https://github.com/opencv/opencv/pull/16494)
+
+    - highgui(Qt): added Copy to clipboard: [#16677](https://github.com/opencv/opencv/pull/16677)
 
     - dnn: TensorFlow, Darknet and ONNX importers improvements by [@ashishkrshrivastava](https://github.com/ashishkrshrivastava): [PRs](https://github.com/opencv/opencv/pulls?q=is%3Apr+author%3Aashishkrshrivastava+is%3Aclosed+milestone%3A3.4.10)
 
-    - (opencv_contrib) add rapid module for silhouette based 3D object tracking: [#2356](https://github.com/opencv/opencv_contrib/pull/2356)
+    - (opencv_contrib) added rapid module for silhouette based 3D object tracking: [#2356](https://github.com/opencv/opencv_contrib/pull/2356)
+
+    - (opencv_contrib) SIFT detector is enabled by default due patents expiration (without requirement of NONFREE build option)
 
     - help materials: OpenCV Cheat Sheet in Python: [#4875](https://github.com/opencv/opencv/issues/4875)
 
@@ -95,19 +329,134 @@ Highlights of this release:
 ### Contributors
 
 <details>
-<summary>opencv (XX contributors)</summary>
+<summary>opencv (90 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 4.2.0..4.3.0
+   107  Alexander Alekhin
+    34  Liubov Batanina
+    22  Dmitry Kurtaev
+    13  Maksim Shabunin
+    11  YashasSamaga
+     8  Vadim Pisarevsky
+     7  Alexander Smorkalov
+     6  Anton Potapov
+     6  ashishiva3@gmail.com
+     5  Anatoliy Talamanov
+     5  Hannes Achleitner
+     5  Maxim Pashchenkov
+     4  Gourav Roy
+     4  Vadim Levin
+     4  Yashas Samaga B L
+     3  Alexander Duda
+     3  Chip Kerchner
+     3  Collin Brake
+     3  Ganesh Kathiresan
+     3  Julien
+     3  Peter Würtz
+     3  Sayed Adel
+     2  Andrey Golubev
+     2  Brian Wignall
+     2  Dizhenin Vlad
+     2  Dmitry Matveev
+     2  Ilya Lavrenov
+     2  Moritz Fischer-Gundlach
+     2  NesQl
+     2  Pavel Rojtberg
+     2  Polina Smolnikova
+     2  Rajkiran Natarajan
+     2  StefanBruens
+     2  berak
+     2  catree
+     2  cyy
+     2  hannesa2
+     1  Aditya Kumar
+     1  Alexey Smirnov
+     1  Andrei-Florin BENCSIK
+     1  Andrew Bruce
+     1  Arnaud Brejeon
+     1  Augusto Fraga Giachero
+     1  Christoph Schmidt-Hieber
+     1  Eduard Trulls
+     1  Elizarov Ilya
+     1  Gagandeep Singh
+     1  Ianaré Sévi
+     1  Igor Murzov
+     1  Ivan Galanin
+     1  Jan Solanti
+     1  Janusz Lisiecki
+     1  Jed
+     1  Julien Maille
+     1  Karl Liu
+     1  Khem Raj
+     1  Manoj Gupta
+     1  Miguel Pari Soto
+     1  MoonChasing
+     1  Muhammad Taha
+     1  Niklas Hambüchen
+     1  Nuzhny007
+     1  Omar Hassan
+     1  Paul E. Murphy
+     1  Pierre Letessier
+     1  Pratik Raj
+     1  RAJKIRAN NATARAJAN
+     1  Samuel Thibault
+     1  Smirnov Alexey
+     1  Suleyman TURKMEN
+     1  Talamanov, Anatoliy
+     1  Tomoaki Teshima
+     1  Yuhel Tanaka
+     1  Yuriy Obukh
+     1  Zach Lowry
+     1  ankit6979
+     1  atinfinity
+     1  baka-gori
+     1  cudawarped
+     1  firebladed
+     1  gapry
+     1  h6197627
+     1  ihsan314
+     1  iteal
+     1  jshiwam
+     1  keeper121
+     1  midjji
+     1  olramde
+     1  rayonnant14
+     1  sajarindider
 ```
 
 </details>
 
 <details>
-<summary>opencv_contrib (XX contributors)</summary>
+<summary>opencv_contrib (25 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 4.2.0..4.3.0
+     7  Alexander Alekhin
+     4  Pavel Rojtberg
+     2  Alexander Smorkalov
+     2  Ayush Garg
+     2  catree
+     1  David Geldreich
+     1  Gagandeep Singh
+     1  Igor Murzov
+     1  Kunal Tyagi
+     1  Lim
+     1  Maksim Shabunin
+     1  Miloš Komarčević
+     1  RAJKIRAN NATARAJAN
+     1  Rostislav Vasilikhin
+     1  Tobias Senst
+     1  Vishal Chiluka
+     1  Xavier Weber
+     1  akashsharma02
+     1  atinfinity
+     1  berak
+     1  cudawarped
+     1  jshiwam
+     1  raanyild
+     1  shimat
+     1  sunitanyk
 ```
 
 </details>
@@ -121,7 +470,6 @@ version:3.4.10
 
 OpenCV 3.4.10 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.3.0.
 
-</details>
 
 
 version:4.2.0

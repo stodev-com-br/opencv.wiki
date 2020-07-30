@@ -13,9 +13,18 @@ You may consider [opencv_contrib](https://github.com/opencv/opencv_contrib) appr
 - Use cross compilation approach:[link](https://docs.opencv.org/master/d0/d76/tutorial_arm_crosscompile_with_cmake.html)
 - Update compiler.  
 
-**Discussion:**  
+**Discussion:** TBD  
+
+# General API Concepts
+
+**Q:** _What is InputArray and how can I understand the actual input types of parameters?_  
+**A:** This is the proxy class for passing read-only input arrays into OpenCV functions. The class should not be used in user code, pass `cv::Mat`, `cv::UMat`, `cv::GpuMat` or `std::vector<>` as function parameter and OpenCV extracts data from it without memory copying. In case if you work on new OpenCV module in Contrib repository or new function for core library you should use `cv::_InputArray::getMat()` method to construct a matrix header for the array inside function. `cv::_InputArray::kind()` can be used to distinguish actual input container format, but usually it is not needed.  
+
+**Documentation:** https://docs.opencv.org/master/d4/d32/classcv_1_1__InputArray.html
 
 # Hardware & OS
+
+TBD
 
 # Video I/O, Image I/O, Data serialization
 
@@ -32,7 +41,22 @@ There are 2 alternatives to use `wchar_t` strings with OpenCV (see discussion se
 2. OpenCV provides `cv::imdecode` and `cv::imencode` functions that allow to decode and encode image using memory buffer as input and output. The solution decouples file IO and image decoding and allows to manage path strings, locales, etc in user code.  
 
 **Discussion:** [4292](https://github.com/opencv/opencv/issues/4292#issuecomment-601686965), [5631](https://github.com/opencv/opencv/issues/5631), [13368](https://github.com/opencv/opencv/pull/13368)  
- 
+
+**Q:** _VideoCapture cannot open my file/camera or does it in wrong way. How can I resolve the issue?_  
+**A:** `cv::VideoCapture` uses different backends for different cameras, files and platforms. There are several things to check and try with OpenCV:
+1. OpenCV build options and available backends with `cv::getBuildInformation()` (`cv2.getBuildInformation()` in Python). See [documentation](https://docs.opencv.org/master/db/de0/group__core__utils.html#ga0ae377100bc03ce22322926bba7fdbb5) for details.
+2. Run your application with `OPENCV_VIDEOIO_DEBUG=1` option to enable extra logging inside the library. It helps to identify the backend used in run time and configuration details.
+3. Force OpenCV to use particular backend with the second parameter in constructor. See [documentation](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#ac4107fb146a762454a8a87715d9b7c96) for details.  
+
+**Discussion:** TBD 
+
 # Classic Computer Vision
 
+**Q:** _Which is more efficient, use `contourArea()` or count number of ROI non-zero pixels?_  
+**A:** `cv::contourArea()` uses Green formula to compute the area, therefore its complexity is `O(contour_number_of_vertices)`. Counting non-zero pixels in the ROI is `O(roi_width*roi_height)` algorithm, i.e. much slower. Note, however, that because of finite, and quite low, resolution of the raster grid, the two algorithms will give noticeably different results. For large and square-like contours the error will be minimal. For small and/or oblong contours the error can be quite large.  
+
+Links: [Green's Theorem](http://en.wikipedia.org/wiki/Green's_theorem)  
+
 # DNN
+
+TBD
