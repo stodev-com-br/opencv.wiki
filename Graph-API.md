@@ -13,6 +13,24 @@ What it is?
 
 * G-API GPU backend implements the majority of available functions and allows to run OpenCL kernels on available OpenCL-programmable devices. At the moment, GPU backend is based on OpenCV Transparent API; in future versions it will be extended to support integration of arbitrary OpenCL kernels (and likely be renamed to "OpenCL backend").
 
+* G-API ONNX backend implements [ONNX models](https://github.com/onnx/models) inference operations on input data and outputs the results. At the moment, ONNX backend is based on [ONNX Runtime](https://github.com/microsoft/onnxruntime) C/C++ API.
+    #### How to build with ONNX RT:
+    * Build and install the ONNX RT (currently tested with v1.5.1):
+    ```bash
+     $ git clone --recursive https://github.com/microsoft/onnxruntime.git
+     $ cd onnxruntime
+     $ git checkout v1.5.1
+     $ git submodule update --init
+     $ ./build.sh --config Release --build_shared_lib --parallel \
+     $     --cmake_extra_defines CMAKE_INSTALL_PREFIX=install
+     $ cd build/Linux/Release
+     $ make install
+    ```
+    * Then specify extra options to OpenCV CMake:    
+    ```bash
+     $ cmake /path-to-opencv -DWITH_ONNX=ON -DORT_INSTALL_DIR=/path-to-ort-install-dir
+    ```
+
 Testing G-API
 =============
 
@@ -37,6 +55,7 @@ A tiny fraction of G-API tests requires external test data to be available. This
 ```
 export OPENCV_TEST_DATA_PATH=/path/to/opencv_extra/testdata
 ```
+## With OpenVINO Inference Engine
 
 When you build G-API with OpenVINO Inference Engine support (`-DInferenceEngine_DIR=...` `-DWITH_INF_ENGINE=ON`), some extra tests for inference are enabled and require `OPENCV_DNN_TEST_DATA_PATH` to be set and **models downloaded** using the command below!
 
@@ -46,6 +65,18 @@ openvino$ ./tools/downloader/downloader.py -o ${OPENCV_DNN_TEST_DATA_PATH}/omz_i
     --cache_dir ${OPENCV_DNN_TEST_DATA_PATH}/.omz_cache/ \
     --name age-gender-recognition-retail-0013
 ```
+## With ONNX Runtime
+
+When you build G-API with ONNX Runtime support, tests for inference are enabled and require `OPENCV_GAPI_ONNX_MODEL_PATH` to be set:
+```bash
+$ export OPENCV_GAPI_ONNX_MODEL_PATH=/path-to/onnx-models/
+```
+and [models](https://github.com/onnx/models) downloaded using the commands:
+```bash
+$ git clone --recursive https://github.com/onnx/models.git
+$ cd models
+$ git lfs pull --include=path-to-desired-onnx-model --exclude=""
+```
 
 Submitting G-API PRs
 ====================
@@ -53,7 +84,6 @@ Submitting G-API PRs
 G-API supports so-called STANDALONE mode build which is not validated by default.
 Please put the below lines to the PR description to validate that this mode is not broken by the PR:
 
-\```
 ```
 force_builders=Custom,Custom Win,Custom Mac
 build_gapi_standalone:Linux x64=ade-0.1.1f
@@ -79,12 +109,11 @@ test_opencl:Custom=OFF
 test_bigdata:Custom=1
 test_filter:Custom=*
 ```
-\```
 
 Notes:
 - ADE version may change, refer to the latest correct one (see `DownloadADE.cmake`).
 
-G-API build depends on a number of external components which may not be built by default, e.g. [PlaidML](https://github.com/plaidml/plaidml). It is also worth testing if any internal API changes are made:
+G-API build depends on a number of external components which may not be built by default, e.g. [PlaidML](https://github.com/plaidml/plaidml):
 
 ```
 force_builders=Custom
@@ -94,9 +123,21 @@ test_modules:Custom=gapi
 test_filter:Custom=*ML*
 ```
 
+or [ONNX Runtime](https://github.com/microsoft/onnxruntime):
+
+```
+force_builders=Custom
+buildworker:Custom=linux-1
+build_image:Custom=ubuntu-onnx:20.04
+test_modules:Custom=gapi
+test_filter:Custom=*ONNX*
+```
+
+It is also worth testing if any internal API changes are made.
+
 Materials
 ============
 
 * A [tutorial](https://docs.opencv.org/4.0.0/df/d7e/tutorial_table_of_content_gapi.html) and some [documentation chapters](https://docs.opencv.org/4.0.0/d0/d1e/gapi.html) are already available!
 
-* Check out [these slides](files/2020-02-03-GAPI_Overview.pdf) as a compact introduction to G-API.
+* Check out [these slides](files/2020-09-04-GAPI_Overview.pdf) as a compact introduction to G-API.

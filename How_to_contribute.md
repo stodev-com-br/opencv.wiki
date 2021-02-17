@@ -1,5 +1,5 @@
-How to contribute to the OpenCV repository
-==========================================
+How to contribute to OpenCV
+===========================
 
 We suppose that you've seen the [contribute](https://opencv.org/about.html#Contribute) page, and now, as an enthusiastic coder, want to contribute some code. For that purpose OpenCV project now has a mirror on the GitHub, to simplify everybody's life! All the bug fixes, new functionality, new tutorials etc. should be submitted via the GitHub's mechanism of pull requests.
 
@@ -8,7 +8,7 @@ If you are not familiar with the mechanism - do not worry, it's very simple. Kee
 Before you start contributing you should
 ----------------------------------------
 
--   Make sure you agree to contribute your code under OpenCV (BSD) license.
+-   Make sure you agree to contribute your code under OpenCV (Apache 2.0) license.
 
 -   If you are submitting a new algorithm implementation, do a quick search over internet to see whether the algorithm is patented or not. **Note:** All new algorithms should go into [opencv_contrib](https://github.com/opencv/opencv_contrib) repository by default.
 
@@ -16,7 +16,7 @@ Before you start contributing you should
 
 -   Make sure that nobody beat you into fixing or reporting the issue by doing a search on the Github [OpenCV issues page](https://github.com/opencv/opencv/issues), and making sure that there isn't someone working on it. In the latter case you might provide support or suggestion in the issue or in the linked pull request.
 
--   If you have a question about the software, then this is **NOT** the right place. You should open up a question at the [OpenCV Q&A forum](http://answers.opencv.org/questions/). In order to post a decent question from the start, feel free to read the official [forum guidelines](http://answers.opencv.org/faq/).
+-   If you have a question about the software, then this is **NOT** the right place. You should open up a question at the [OpenCV Q&A forum](https://forum.opencv.org/). In order to post a decent question from the start, feel free to read the official [forum guidelines](https://forum.opencv.org/faq/).
 
 Before you open up anything on the OpenCV GitHub page, be sure that you are at the right place with your problem.
 

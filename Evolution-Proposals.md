@@ -12,11 +12,12 @@ The pool of evolution proposals can then be used to plan GSoC projects, as the l
 * [OE-1 - OpenCV 1.x C API Maintainance](OE-1.-Old-C-API)
 * [OE-2 - OpenCV 2.x Maintainance](OE-2.-OpenCV-2)
 * [OE-3 - OpenCV 3.x Maintainance](OE-3.-OpenCV-3)
-* [OE-4 - OpenCV 4.0](OE-4.-OpenCV-4)
-* OE-5 to OE-9 are reserved for OpenCV 5.0 to 9.0
+* [OE-4 - OpenCV 4.0 Maintainance](OE-4.-OpenCV-4)
+* (In Progress) [OE-5 - OpenCV 5.0](OE-5.-OpenCV-5)
+* OE-6 to OE-9 are reserved for OpenCV 6.0 to 9.0
 * (DONE) ~~[OE-10 - FP16 Support](OE-10.-FP16)~~
 * [OE-11 - Add Logging](OE-11.-Logging)
-* [OE-12 - Bring Lapack back](OE-12.-Lapack)
+* (DONE) ~~[OE-12 - Bring Lapack back](OE-12.-Lapack)~~
 * (DONE) ~~[OE-13 - ONNX Importer in DNN](OE-13.-DNN-ONNX-Importer)~~
 * (DONE) ~~[OE-14 - FP16 Path in DNN](OE-14.-DNN-FP16)~~
 * (In Progress) [OE-15 - Bit-Exactness](OE-15.-Bit-Exactness)
@@ -25,7 +26,7 @@ The pool of evolution proposals can then be used to plan GSoC projects, as the l
 * [OE-18 - Optflow Module](OE-18.-Module-Optflow)
 * [OE-19 - Stereo Module](OE-19.-Module-Stereo)
 * [OE-20 - Calibration Module](OE-20.-Module-Calibration)
-* (In Progress) [OE-21 - Tracking Module](OE-21.-Module-Tracking)
+* (In Progress) [OE-21 - Tracking API](OE-21.-Tracking-API)
 * (In Progress) [OE-22 - Point Cloud Module](OE-22.-Module-Point-Cloud)
 * (DONE) ~~[OE-23 - Graph API Module](OE-23.-Module-GAPI)~~
 * [OE-24 - Revised HighGUI Module](OE-24.-Module-HighGUI)
@@ -35,6 +36,7 @@ The pool of evolution proposals can then be used to plan GSoC projects, as the l
 * [[OE-28 - Image Stitching|OE-28.-Image Stitching]]
 * (DONE) ~~[[OE-29 - Adding AVX512 Support|OE-29.-Adding AVX512 Support]]~~
 * [[OE-30 - Color Calibration|OE-30.-Color-Calibration]]
-* (In Progress) [[OE-31 - Julia Bindings|OE-31.-Julia-Bindings]]
-* (In Progress) [[OE-32 - Change OpenCV License to Apache 2|OE-32.--Change-OpenCV-License-to-Apache-2]]
-
+* (DONE) ~~[[OE-31 - Julia Bindings|OE-31.-Julia-Bindings]]~~
+* (DONE) ~~[[OE-32 - Change OpenCV License to Apache 2|OE-32.--Change-OpenCV-License-to-Apache-2]]~~
+* (In Progress) [OE-33 - 3D Module](OE-33.-3D-Module)
+* (In Progress) [OE-34 - Named Parameters](OE-34.-Named-Parameters)

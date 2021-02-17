@@ -1,7 +1,7 @@
 The OpenCV Coding Style Guide
 =============================
 
-The document is a short guide on code style, used in OpenCV. The core libraries (`core`, `imgproc`, etc) are written in C++, so the document concerns only the C++ code style.
+The document is a short guide on code style, used in OpenCV. The modules (`core`, `imgproc`, etc) are written in C++, so the document concerns only the C++ code style.
 
 General Comments about Writing OpenCV code
 ------------------------------------------
@@ -32,11 +32,11 @@ File Structure
   ```.cpp
   // This file is part of OpenCV project.
   // It is subject to the license terms in the LICENSE file found in the top-level directory
-  // of this distribution and at http://opencv.org/license.html.
+  // of this distribution and at http://opencv.org/license.html.	
   ```
 
-  OpenCV code license (BSD-compatible) can be found [here](https://github.com/opencv/opencv/blob/master/LICENSE).
-  The extra/different copyright clauses are possible (including adding your name into created file), as long as the   license stays BSD-compatible.
+  OpenCV code license (Apache 2.0) can be found [here](https://github.com/opencv/opencv/blob/master/LICENSE).
+  Below you can also put your copyright.
 
 - All the functionality must be put into `cv::` namespace, or nested namespace, e.g. `cv::vslam::`
 - Code lines should not be very long. Normally, they should be limited to **100** characters.
