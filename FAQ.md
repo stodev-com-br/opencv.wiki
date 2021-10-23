@@ -71,7 +71,7 @@ Links: [Green's Theorem](http://en.wikipedia.org/wiki/Green's_theorem)
 <br>Error example:</br>
 ```onnx_graph_simplifier.cpp:592: error: (-210:Unsupported format or combination of formats) Unsupported data type: BOOL in function 'getMatFromTensor'```
 <br>The problem appeared during ``.onnx`` feeding into ``cv2.dnn.readNetFromONNX(...)``.</br>
-<br>**Discussion:** [#19366](https://github.com/opencv/opencv/issues/19366)</br>
+<br>**Discussion:** [#19366](https://github.com/opencv/opencv/issues/19366), [#19977](https://github.com/opencv/opencv/issues/19977)</br>
 
 # Python Bindings
 
@@ -79,4 +79,15 @@ Links: [Green's Theorem](http://en.wikipedia.org/wiki/Green's_theorem)
 
 **A**: OpenCV Bindings for Python use Numpy Array as base container instead or wrapping `cv::Mat` to Python. Data conversion is done on-the-go in C++ during function call. Some of conversions could be buggy or counterintuitive. OpenCV provides function `cv.utils.dumpInputArray()` that returns details of C++ representation of Python arrays that can help.  
 
-**Documentation:** [#16807](https://github.com/opencv/opencv/issues/16807) [#19091](https://github.com/opencv/opencv/issues/19091), [#17456](https://github.com/opencv/opencv/issues/17456)
+**Documentation:** [#16807](https://github.com/opencv/opencv/issues/16807) [#19091](https://github.com/opencv/opencv/issues/19091), [#17456](https://github.com/opencv/opencv/issues/17456) 
+
+**Q**: _May I use inheritance with OpenCV classes in Python?_
+
+**A**: No, OpenCV classes are C++ classes wrapped to Python. Inheritance is not supported right now and may lead to segmentation fails and other undefined behavior.
+
+Discussion: [15804](https://github.com/opencv/opencv/issues/15804)
+
+**Q**: _I tried to build the OpenCV-Python from source on Windows with Python 3.9, but after `import cv2` got an error:
+`ImportError: DLL load failed while importing cv2: The specified module could not be found.`_
+
+**A**: Python 3.9 has changed the way libraries are loaded. You can downgrade your Python's version to 3.8 or setup additional environment variables as described at [#20206](https://github.com/opencv/opencv/issues/20206).

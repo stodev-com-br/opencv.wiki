@@ -1,9 +1,447 @@
 OpenCV Change Logs
 ==================
 
-<details>
 
-<summary>Coming soon... 4.5.2 / 3.4.14</summary>
+version:4.5.4
+-------------
+
+
+*October, 2021*
+
+The fall update for OpenCV 4.x has been released.
+
+
+**Highlights of this release**:
+
+- [GSoC 2021](https://github.com/opencv/opencv/wiki/GSoC_2021) is over. 11 projects are successful, and most of the results are already merged into OpenCV tree and available in 4.5.4 (in the main repository or in opencv_contrib). Here is the list of merged functionality:
+   - 8-bit quantization in DNN Module: [#20228](https://github.com/opencv/opencv/pull/20228) + onnx importer [#20535](https://github.com/opencv/opencv/pull/20535)
+   - Improved OpenCV bindings for Julia: [opencv_contib#3009](https://github.com/opencv/opencv_contrib/pull/3009)
+   - Speech recognition sample: [#20291](https://github.com/opencv/opencv/pull/20291)
+   - Optimizing OpenCV DNN for RISC-V: [#20287](https://github.com/opencv/opencv/pull/20287) + [#20521](https://github.com/opencv/opencv/pull/20521)
+   - Tutorial for Universal Intrinsics and parallel_for_ for efficient cross-platform algorithm implementation: [#20361](https://github.com/opencv/opencv/pull/20361)
+
+![](images/dnn.png)
+
+- DNN module [patches](https://github.com/opencv/opencv/pulls?q=is%3Apr+label%3A%22category%3A+dnn%22+merged%3A2021-07-06..2021-10-10):
+
+    - Improved layers / activations / supported more models:
+
+      - [GRU](https://github.com/opencv/opencv/pull/20442), [CumSum](https://github.com/opencv/opencv/pull/20483), [Max](https://github.com/opencv/opencv/pull/20466), [Min](https://github.com/opencv/opencv/pull/20682), [ExpandDims](https://github.com/opencv/opencv/pull/20702)
+      - Fixed convolution with asymmetric padding
+      - Fixed Unsqueeze (ONNX opset 13)
+      - Fixed several memory access issues in OpenCL kernels
+
+    - Implement CTC prefix beam search decode for TextRecognitionModel: [#20524](https://github.com/opencv/opencv/pull/20524)
+
+    - Added SoftNMS implementation: [#20813](https://github.com/opencv/opencv/pull/20813)
+
+    - Intel® Inference Engine backend ( [OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) ):
+
+      - added support for OpenVINO 2021.4.1 LTS release
+      - added support for models with non-FP32 outputs or for outputs with 1D layout
+
+
+![](images/gapi.png)
+
+- G-API module:
+
+  - G-API framework:
+
+    - Introduced generic visitor(s) for the G-API's own implementation of `variant<>` data structure: [#20039](https://github.com/opencv/opencv/pull/20039).
+    - Introduced a full-featured graph reshape support for the heterogeneous graphs: [#20705](https://github.com/opencv/opencv/pull/20705).
+    - Fixed `cv::RMat` handling in the regular execution mode: [#20593](https://github.com/opencv/opencv/pull/20593).
+    - Fixed `cv::RMat` and introduced `cv::MediaFrame` handling with the `desync()` operation: [#20747](https://github.com/opencv/opencv/pull/20747).
+
+  - OpenVINO™ Toolkit backend:
+
+    - Introduced FP16 data type support in the OpenVINO™ inference backend: [#20490](https://github.com/opencv/opencv/pull/20490).
+    - Fixed issues with incorrect precision and preprocessing options set for imported binary network blobs: [#20528](https://github.com/opencv/opencv/pull/20528);
+    - Fixed issue with possible extra external resources being held during the inference execution, causing hangs at some platforms (e.g. with GStreamer memory in): [#20791](https://github.com/opencv/opencv/pull/20791).
+
+  - Python bindings:
+
+    - Extended OpenVINO™ inference backend parameters in Python with methods to configure constant input layers and the number of asynchronous infer requests: [#20508](https://github.com/opencv/opencv/pull/#20508);
+    - Aligned the `compileStreaming()` behavior in Python with the C++ version: [#20555](https://github.com/opencv/opencv/pull/20555);
+
+  - Serialization:
+
+    - Covered serialization-related methods with Doxygen documentation: [#20163](https://github.com/opencv/opencv/pull/20163);
+    - Added serialization support for graph constant data: [#20372](https://github.com/opencv/opencv/pull/20372);
+    - Added serialization support for the `cv::MediaFrame` data structure: [#20329](https://github.com/opencv/opencv/pull/20329);
+
+  - Media integration:
+
+    - Merged the first bits of the upcoming [oneVPL](https://github.com/oneapi-src/oneVPL) integration for accelerated Media on Windows;
+
+  - Samples and demos:
+
+    - Added various graph-level optimizations to the MTCNN demo: [#20383](https://github.com/opencv/opencv/pull/20383), [#20474](https://github.com/opencv/opencv/pull/20474);
+    - Extended the Semantic Segmentation demo with new type of networks ([`unet-camvid-onnx-0001`](https://docs.openvinotoolkit.org/latest/omz_models_model_unet_camvid_onnx_0001.html)): [#20476](https://github.com/opencv/opencv/pull/20476);
+    - Fixed various issues in the Python port of the gaze estimation demo: [#20510](https://github.com/opencv/opencv/pull/20510).
+
+  - Other changes and fixes:
+
+    - Fixed various issues with ONNX RT inference tests: [#20359](https://github.com/opencv/opencv/pull/20359).
+    - Extended Render fixture with more parameters: [#20771](https://github.com/opencv/opencv/pull/20771).
+
+
+![](images/github2.png)
+
+- And many other contributions:
+
+    - Add DNN-based face detection and face recognition into modules/objdetect: [#20422](https://github.com/opencv/opencv/pull/20422)
+
+    - Restore LineSegmentDetector (LSD) implementation
+
+    - Python: `cv.Mat` wrapper over numpy.ndarray is introduced to handle issues with passing of 3D arrays into C++ algorithms: [#19091](https://github.com/opencv/opencv/issues/19091)
+
+    - Python: support OpenCV extension with pure Python modules: [#20611](https://github.com/opencv/opencv/pull/20611)
+
+    - Debugging: Add gdb pretty printer for cv::Mat: [#20547](https://github.com/opencv/opencv/pull/20547)
+
+    - Add Quicklook for Mat on iOS and macOS: [#20457](https://github.com/opencv/opencv/pull/20457)
+
+    - Add generation of new type of radon checkerboard: [#20735](https://github.com/opencv/opencv/issues/20364)
+
+
+### Contributors
+
+<details>
+<summary>opencv (76 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.3..4.5.4
+    53  Alexander Alekhin
+    10  Smirnov Egor
+     9  Anatoliy Talamanov
+     8  rogday
+     7  Sergey Ivanov
+     6  AleksandrPanov
+     6  Suleyman TURKMEN
+     5  Alexander Panov
+     5  Dale Phurrough
+     5  Giles Payne
+     5  SamFC10
+     4  Julia Bareeva
+     4  Vadim Levin
+     3  Dmitry Budnikov
+     3  HAN Liutong
+     2  Alexander Smorkalov
+     2  Alexey Smirnov
+     2  Francesco Petrogalli
+     2  Iyad Ahmed
+     2  Jonas Vautherin
+     2  Maxim Pashchenkov
+     2  Stanislaw Halik
+     2  Vincent Rabaud
+     2  WJJ1995
+     2  YashasSamaga
+     2  Zhuo Zhang
+     2  Zihao Mu
+     2  berak
+     2  thezane
+     1  Abhinav Sharma
+     1  Amir Tulegenov
+     1  Cavendish-Koo
+     1  César Gouveia
+     1  Daniel Playfair Cal
+     1  Dmitriy Fishman
+     1  Duong Dac
+     1  Hamdi Sahloul
+     1  Ilya Lavrenov
+     1  JIANG Yichen
+     1  Jannik Bamberger
+     1  Jebastin Nadar
+     1  Lukas-Alexander Weber
+     1  Mahendra Kumar
+     1  Nicholas Ho
+     1  Nicolai Behmann
+     1  Oliver Kuckertz
+     1  Pablo Romero
+     1  Parsa
+     1  Rohit Sutradhar
+     1  Roland Meertens
+     1  Ruben Gonzalez
+     1  Ruslan Garnov
+     1  Saikat Nanda
+     1  Saša Bajtl
+     1  Scott Noyes
+     1  Shivanshu Tyagi
+     1  Shreyas Taware
+     1  Smirnov Alexey
+     1  Tomoaki Teshima
+     1  Tsukasa Sugiura
+     1  Xerxes Battiwalla
+     1  Xiaoxiao Tian
+     1  Xinguang Bian
+     1  Yaniv Hollander
+     1  Yuantao Feng
+     1  Zhang Yin
+     1  ZhangYin
+     1  easonycwang
+     1  fortemSteve
+     1  keroiber
+     1  kikaxa
+     1  mikael
+     1  shengyu
+     1  utibenkei
+     1  xhawk18
+     1  zyp
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (16 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.3..4.5.4
+     4  Suleyman TURKMEN
+     2  Alexander Alekhin
+     2  Archit Rungta
+     2  Yoshiaki Sato
+     2  cudawarped
+     1  Andreas Franek
+     1  Artem Saratovtsev
+     1  Gokberk Gul
+     1  Paul Jurczak
+     1  Pavel Rojtberg
+     1  Shahnawaz Ahmed
+     1  Stephen McDowell
+     1  Tomoaki Teshima
+     1  Vadim Levin
+     1  WN90
+     1  kuloPo
+```
+
+</details>
+
+
+
+version:3.4.16
+--------------
+
+*October, 2021*
+
+OpenCV 3.4.16 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.5.4.
+
+Long-lived OpenCV 3.x release series is here since 2015. We are going to reduce support of 3.x branch in the future to move forward to OpenCV 5.0.
+
+
+
+version:4.5.3
+-------------
+
+
+*July, 2021*
+
+Summer update for OpenCV 4.x has been released.
+
+
+**Highlights of this release**:
+
+- highgui: added support for UI [backends](https://github.com/opencv/opencv/pull/20116). Special OpenCV builds allow to select UI backend and/or load it dynamically through plugins.
+
+- videoio: supported UMat/OpenCL hardware-accelerated video decoding/encoding through [FFmpeg backend](https://github.com/opencv/opencv/pull/19755).
+
+- video: [DaSiamRPN](https://github.com/opencv/opencv/pull/20036) tracker is implemented as OpenCV algorithm.
+
+![](images/dnn.png)
+
+- DNN module:
+
+    - Improved layers / activations / supported more models:
+
+      - optimized: MatMul support in CUDA backend ([#20138](https://github.com/opencv/opencv/pull/20138))
+      - fixed: BatchNorm reinitialization ([#20283](https://github.com/opencv/opencv/pull/20283))
+
+    - Intel® Inference Engine backend ( [OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) ):
+
+      - added support for OpenVINO 2021.4 LTS release
+      - enabled OpenCL kernels cache in IE clDNN plugin ([#20006](https://github.com/opencv/opencv/pull/20006))
+
+![](images/gapi.png)
+
+- G-API module:
+
+  - Python support:
+
+    - Introduced a new Python Operation API: now G-API can be extended with new graph operations in Python directly: [#19982](https://github.com/opencv/opencv/pull/19982);
+    - Extended Python bindings with more G-API confuration options: specifying arbitrary number of NN models for the pipeline ([#20157](https://github.com/opencv/opencv/pull/20157)), graph compile arguments ([#20196](https://github.com/opencv/opencv/pull/20196)).
+    - Exposed more G-API operations in Python bindings: `parseSSD`, `parseYolo`, `copy`, `timestamp`, `seq_id` ([#20271](https://github.com/opencv/opencv/pull/20271)).
+
+  - Inference support:
+
+    - Added FP16 data type handling in the OpenVINO™ inference backend;
+    - Introduced inference with remote context in the OpenVINO™ inference backend ([#20156](https://github.com/opencv/opencv/pull/20156)), also extended `cv::MediaFrame` data structure to carry extra information about remote memory when possible ([20151](https://github.com/opencv/opencv/pull/20151));
+
+  - Operations:
+
+    - Added Transpose operation ([#20107](https://github.com/opencv/opencv/pull/20107));
+    - Fixed a possible ambiguous overload problem in `parseSSD` operation.
+
+  - Demos:
+
+    - Introduced a MTCNN object detection demo. This demo highlights how to combine Deep Learning with a non-trivial user-defined pre- and post-processing in G-API: [#19923](https://github.com/opencv/opencv/pull/19923);
+
+  - Other changes:
+
+    - Added a new graph compile option to specify the internal queue capacity in the Streaming mode -- this option may be used to fine-tune the execution behavior from a throughput-oriented (default) to a latency oriented mode: [#20119](https://github.com/opencv/opencv/pull/20119);
+    - Added ITT instrumentation in the Streaming executor -- now different parts of the pipeline execution can be highlited in the Intel® VTune™ Profiler.
+    - Fixed issue with passing empty data inputs to the graph: [#20184](https://github.com/opencv/opencv/pull/20184).
+
+  - Documentation:
+
+    - Extended the Doxygen reference with new structures/method description for `Generic` inference ([#20169](https://github.com/opencv/opencv/pull/20169)), OpenVINO™ inference parameters ([#20112](https://github.com/opencv/opencv/pull/20112)), Stereo, `cv::MediaFrame` ([#20238](https://github.com/opencv/opencv/pull/20238)), and other API parts.
+
+![](images/rtfm.png)
+
+- Documentation:
+
+    - Updated documentation to address plugin support modes / build options: [#20194](https://github.com/opencv/opencv/pull/20194)
+
+
+![](images/github2.png)
+
+- And many other great contributions from OpenCV community:
+
+    - samples: added PaddlePaddle classification model conversion case: [#19976](https://github.com/opencv/opencv/pull/19976)
+
+    - core: fix dynamic loading of clBLAS and clFFT: [#20203](https://github.com/opencv/opencv/pull/20203)
+
+    - imgproc: improved implementation of rotatedRectangleIntersection: [#19842](https://github.com/opencv/opencv/pull/19842)
+
+    - (opencv_contrib) 1D Barcode support: [#2757](https://github.com/opencv/opencv_contrib/pull/2757)
+
+
+### Contributors
+
+<details>
+<summary>opencv (76 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.2..4.5.3
+    46  Alexander Alekhin
+    10  Giles Payne
+     9  Anatoliy Talamanov
+     7  Smirnov Egor
+     6  Maxim Pashchenkov
+     5  Dmitry Budnikov
+     5  Maksim Shabunin
+     5  berak
+     4  Danny
+     4  Ian Maquignaz
+     4  Tiago De Gaspari
+     2  APrigarina
+     2  Alexander Smorkalov
+     2  Alexey Smirnov
+     2  Anna Prigarina
+     2  Dale Phurrough
+     2  Developer-Ecosystem-Engineering
+     2  Francesco Petrogalli
+     2  Joe Howse
+     2  Kai Stüdemann
+     2  SamFC10
+     2  Sergey Ivanov
+     2  Suleyman TURKMEN
+     2  Vincent Rabaud
+     2  danielenricocahall
+     2  rogday
+     1  103yiran
+     1  Aaron Greig
+     1  Aleksandr Voron
+     1  Alex Kalmuk
+     1  Anastasiya Pronina
+     1  Andreas Franek
+     1  Andrei Costinescu
+     1  Antonio Rojas
+     1  CSBVision
+     1  Christoph Rackwitz
+     1  David Geldreich
+     1  Dmitry Matveev
+     1  Florian Berchtold
+     1  Guillaume Jacob
+     1  HAN Liutong
+     1  Harald Scheirich
+     1  HattrickGenerator
+     1  Ilya Lavrenov
+     1  Jake Staahl
+     1  Jason
+     1  JoeHowse
+     1  Jonathan Deakin
+     1  Lukas-Alexander Weber
+     1  Maksym Ivashechkin
+     1  Mary Strodl
+     1  Mikhail Nikolskii
+     1  Nathan Hartman
+     1  Nikolay Polyarniy
+     1  Paul Jurczak
+     1  Pinaev Danil
+     1  Quella Zhang (Beyondsoft Corporation)
+     1  Rafael H Tibães
+     1  Stefano Allegretti
+     1  Vladimir
+     1  Xinguang Bian
+     1  YashasSamaga
+     1  Zhuo Zhang
+     1  catree
+     1  changh95
+     1  damonyu1989
+     1  deniz.aksayli
+     1  hyrodium
+     1  jiangjiajun
+     1  jogo-
+     1  kikaxa
+     1  micha137
+     1  mitruska
+     1  thezane
+     1  xzvno
+     1  yo1990
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (20 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.2..4.5.3
+     4  Alexander Alekhin
+     3  Suleyman TURKMEN
+     2  DumDereDum
+     2  Ivar Clemens
+     2  Pavel Rojtberg
+     2  Smirnov Egor
+     2  Vincent Rabaud
+     2  berak
+     1  Aleksandr Patsekin
+     1  Archit Rungta
+     1  Artem Saratovtsev
+     1  David Forrest
+     1  Frank Dana
+     1  Junhao Liang
+     1  Killer_Quinn
+     1  TT
+     1  channings
+     1  pathbreak
+     1  scloke
+     1  shimat
+```
+
+</details>
+
+
+
+version:3.4.15
+--------------
+
+*July, 2021*
+
+OpenCV 3.4.15 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.5.3.
+
+Long-lived OpenCV 3.x release series is here since 2015. We are going to reduce support of 3.x branch in the future to move forward to OpenCV 5.0.
+
+
 
 version:4.5.2
 -------------
@@ -42,13 +480,46 @@ Spring update for OpenCV 4.x has been released.
 
 - G-API module:
 
-    - TBD
+  - Python support:
+
+    - Introduced a new Python backend - now G-API can run custom kernels written in Python as part of the pipeline: [#19351](https://github.com/opencv/opencv/pull/19351);
+    - Extended Inference support in the G-API Python bindings: [#19318](https://github.com/opencv/opencv/pull/19318);
+    - Added more graph data types support in the G-API Python bindings: [#19319](https://github.com/opencv/opencv/pull/19319);
+
+  - Inference support:
+
+    - Introduced dynamic input / CNN reshape functionality in the OpenVINO inference backend [#18240](https://github.com/opencv/opencv/pull/18240);
+    - Introduced asynchronous execution support in the OpenVINO inference backend, now inference can run in multiple requests in parallel to increase stream density/throughput: [#19487](https://github.com/opencv/opencv/pull/19487), [#19425](https://github.com/opencv/opencv/pull/19425);
+    - Extended supported data types with INT64/INT32 in ONNX inference backend and with INT32 in the OpenVINO inference backend [#19792](https://github.com/opencv/opencv/pull/19792);    
+    - Introduced `cv::GFrame` / `cv::MediaFrame` and constant support in the ONNX backend: [#19070](https://github.com/opencv/opencv/pull/19205);
+
+  - Media support:
+
+    - Introduced `cv::GFrame` / `cv::MediaFrame` support in the drawing/rendering interface: [#19516](https://github.com/opencv/opencv/pull/19516);
+    - Introduced multi-stream input support in Streaming mode and frame synchronization policies to support cases like Stereo: [#19731](https://github.com/opencv/opencv/pull/19731);
+    - Added `Y` and `UV` operations to access NV12 data of `cv::GFrame` at the graph level; conversions are done on-the-fly if the media format is different: [#19325](https://github.com/opencv/opencv/pull/19325);
+
+  - Operations and kernels:
+
+    - Added performance tests for new operations (MorphologyEx, BoundingRect, FitLine, FindContours, KMeans, Kalman, BackgroundSubtractor);
+    - Fixed RMat input support in the PlaidML backend: [#19782](https://github.com/opencv/opencv/pull/19782);
+    - Added ARM NEON optimizations for Fluid AbsDiffC, AddWeighted, and bitwise operations: [#18466](https://github.com/opencv/opencv/pull/18466), [#19233](https://github.com/opencv/opencv/pull/19233);
+
+  - Other various static analysis and warning fixes;
+
 
 ![](images/rtfm.png)
 
 - Documentation:
 
     - [GSoC] Added TF and PyTorch classification conversion cases: [#17604](https://github.com/opencv/opencv/pull/17604)
+
+    - [GSoC] Added TF and PyTorch segmentation conversion cases: [#17801](https://github.com/opencv/opencv/pull/17801)
+
+    - [GSoC] Added TF and PyTorch detection model conversion cases: [#18237](https://github.com/opencv/opencv/pull/18237)
+
+    - Updated documentation to address Wide Universal Intrinsics (WUI) SIMD API: [#18952](https://github.com/opencv/opencv/pull/18952)
+
 
 ![](images/github2.png)
 
@@ -70,26 +541,152 @@ Spring update for OpenCV 4.x has been released.
 
     - (opencv_contrib) WeChat QRCode module open source: [#2821](https://github.com/opencv/opencv_contrib/pull/2821)
 
-    - (opencv_contrib) Implement cv::cuda::inRange(): [#2803](https://github.com/opencv/opencv_contrib/pull/2803)
+    - (opencv_contrib) Implemented cv::cuda::inRange(): [#2803](https://github.com/opencv/opencv_contrib/pull/2803)
+
+    - (opencv_contrib) Added algorithms from Edge Drawing Library: [#2313](https://github.com/opencv/opencv_contrib/pull/2313)
+
+    - (opencv_contrib) Added Python bindings for Viz module: [#2882](https://github.com/opencv/opencv_contrib/pull/2882)
 
 
 
 ### Contributors
 
 <details>
-<summary>opencv (XX contributors)</summary>
+<summary>opencv (92 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 4.5.1..4.5.2
+    97  Alexander Alekhin
+    14  Anatoliy Talamanov
+    13  Maksim Shabunin
+     9  Dale Phurrough
+     8  Liubov Batanina
+     7  Alexander Smorkalov
+     7  Anastasia M
+     7  Maxim Pashchenkov
+     6  Orest Chura
+     5  Anastasia Murzova
+     4  LaurentBerger
+     4  Rachel A
+     4  Tomoaki Teshima
+     4  Zhuo Zhang
+     3  Christoph Rackwitz
+     3  Giles Payne
+     3  OrestChura
+     3  Qoo
+     3  Ruslan Garnov
+     3  SamFC10
+     3  Vitaly Tuzov
+     2  APrigarina
+     2  Aaron Greig
+     2  Amir Tulegenov
+     2  Anastasiya Pronina
+     2  Anna Khakimova
+     2  Dan Ben Yosef
+     2  Dan Ben-Yosef
+     2  Dmitry Budnikov
+     2  Francesco Petrogalli
+     2  Ilya Lavrenov
+     2  Liangqian
+     2  Mikhail Nikolskii
+     2  Sayed Adel
+     2  Suleyman TURKMEN
+     2  Vadim Levin
+     2  WeiChungChang
+     2  YashasSamaga
+     1  Alexander Reynolds
+     1  Alexey Smirnov
+     1  Andrey Golubev
+     1  Anton Potapov
+     1  Aryansh Omray
+     1  Cuntian Liu
+     1  Daniel Playfair Cal
+     1  Federico Bolelli
+     1  Federico Martinez
+     1  Grégoire Piffault
+     1  Ian Maquignaz
+     1  Igor Murzov
+     1  Ilya Churaev
+     1  Ixarias
+     1  Jebastin Nadar
+     1  Jonathan Deakin
+     1  Justin Chu
+     1  Kun Liang
+     1  Larry Wei
+     1  Liangda-w
+     1  Lukas-Alexander Weber
+     1  Mark Harfouche
+     1  Matt Alvarado
+     1  MaximMilashchenko
+     1  Mieszko Boczkowski
+     1  Mradul Agrawal
+     1  Namgoo Lee
+     1  Nicola Landolfi
+     1  Olivier Le Doeuff
+     1  Pavel Rojtberg
+     1  Polina Smolnikova
+     1  Ruan
+     1  Sergei Slashchinin
+     1  Sergey Krivohatskiy
+     1  Sergey Slashchinin
+     1  Smirnov Alexey
+     1  Stefan Dragnev
+     1  Tsukasa Sugiura
+     1  Vincent Rabaud
+     1  Xinguang Bian
+     1  Your Name
+     1  ZhM
+     1  Ziachnix
+     1  aDanPin
+     1  amir.tulegenov
+     1  cyy
+     1  eplankin
+     1  krush11
+     1  kyshel
+     1  lionkun
+     1  mznw
+     1  notmatthancock
+     1  shioko
+     1  the-sparrow
 ```
 
 </details>
 
 <details>
-<summary>opencv_contrib (XX contributors)</summary>
+<summary>opencv_contrib (30 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 4.5.1..4.5.2
+     8  Tomoaki Teshima
+     7  dddzg
+     5  Pavel Rojtberg
+     4  Alexander Alekhin
+     2  DumDereDum
+     2  LaurentBerger
+     2  Vadim Pisarevsky
+     1  Aaron Miller
+     1  Atlas42
+     1  Dimitrios Psychogyios
+     1  Jan-Kristian Herring
+     1  Kévin Andrieux
+     1  MrKepzie
+     1  Namgoo Lee
+     1  Roman Golovanov
+     1  Rostislav Vasilikhin
+     1  Stefan Brechtken
+     1  Suleyman TURKMEN
+     1  Sun Aries
+     1  Tobias Senst
+     1  Ubuntu
+     1  Vishal Chiluka
+     1  Yahui Wang
+     1  aaarthurliu
+     1  amir.tulegenov
+     1  arsaratovtsev
+     1  batters21
+     1  berak
+     1  chester
+     1  dzyGIT
 ```
 
 </details>
@@ -102,8 +699,6 @@ version:3.4.14
 *April, 2021*
 
 OpenCV 3.4.14 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.5.2.
-
-</details>
 
 
 
