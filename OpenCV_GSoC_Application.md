@@ -11,13 +11,13 @@ GSoC has been invaluable to OpenCV because the fields of computer vision and dee
 
 Coding for OpenCV benefits the students with visible modern code https://github.com/opencv/opencv/wiki/Coding_Style_Guide in a hot field. The admin co-founded two companies with a former GSoC student one which sold to Google in 2013 (Industrial Perception Inc), and another which sold to Matterport in 2019 (Arraiy). We've co-written papers with advanced students and have placed students and mentors in various companies, including Google (https://www.linkedin.com/in/vincent-rabaud-3b592268/?originalSubdomain=fr).
 
-Some video of past GSoC contributions: (2020: https://youtu.be/9dAMAvh2Em4) (2017: https://docs.opencv.org/master/da/d9d/tutorial_dnn_yolo.html) (2015: https://youtu.be/OUbUFn71S4s) (2014: https://youtu.be/3f76HCHJJRA) (2013: https://youtu.be/_TTtN4frMEA).
+Some video of past GSoC contributions: (2021: https://www.youtube.com/watch?v=6He1Ay7hfQc) (2020: https://youtu.be/9dAMAvh2Em4) (2017: https://docs.opencv.org/master/da/d9d/tutorial_dnn_yolo.html) (2015: https://youtu.be/OUbUFn71S4s) (2014: https://youtu.be/3f76HCHJJRA) (2013: https://youtu.be/_TTtN4frMEA).
 
 ### What would your org consider to be a successful summer?
 
-A successful summer is one where a supermajority of the projects (14/14 in 2020) become accepted pull requests having passed the functionality, unit test, style checks, docs, built bots, and pull master. We believe this goal produces the maximal benefit both to the students and to the org.
+A successful summer is one where a supermajority of the projects (11/13 in 2021, 14/14 in 2020) become accepted pull requests having passed the functionality, unit test, style checks, docs, built bots, and pull master. We believe this goal produces the maximal benefit both to the students and to the org.
  
-We carefully select the students and the mentors to achieve this. In addition, the admin likes to see one published paper come out by at least one student-mentor pair.
+We carefully select the students and the mentors to achieve this. In addition, the admin likes to see one published paper come out by at least one student-mentor pair. Each year we post a video summary of the successful projects, see 2021: https://www.youtube.com/watch?v=6He1Ay7hfQc 2020: https://youtu.be/9dAMAvh2Em4
 
 
 
@@ -34,11 +34,11 @@ Mentors are required to have a minimum of one weekly meeting with mentors and em
 
 ### How will you help your students stay on schedule to complete their projects?
 
-Students are required to fill out a schedule in their application. They start the summer with a pull requests that must pass the build bot, documentation, Google unit test and example of use. They must meet with Mentors at least once a week (unless prior excuse) and fill out periodic progress logs and students are failed if they do not have an accepted start, middle and finished pull request. At the end, students are required to submit a Youtube video showing their results, see for example: (2020: https://studio.youtube.com/video/9dAMAvh2Em4) (2017: https://docs.opencv.org/master/da/d9d/tutorial_dnn_yolo.html) (2015: https://youtu.be/OUbUFn71S4s) (2014: https://youtu.be/3f76HCHJJRA) (2013: https://youtu.be/_TTtN4frMEA) where each student has their "moment of fame". We have been doing this many years now and have a well-tested system to generate good results while training students in proper coding tools and style. We generate further enthusiasm by regularly doing joint conference papers with exceptional students. The admin is well known in the field and getting good references is further motivation.
+Students are required to fill out a schedule in their application. They start the summer with a pull requests that must pass the build bot, documentation, Google unit test and example of use. They must meet with Mentors at least once a week (unless prior excuse) and fill out periodic progress logs and students are failed if they do not have an accepted start, middle and finished pull request. At the end, students are required to submit a Youtube video showing their results, see for example: (2021: https://www.youtube.com/watch?v=6He1Ay7hfQc) (2020: https://studio.youtube.com/video/9dAMAvh2Em4) (2017: https://docs.opencv.org/master/da/d9d/tutorial_dnn_yolo.html) (2015: https://youtu.be/OUbUFn71S4s) (2014: https://youtu.be/3f76HCHJJRA) (2013: https://youtu.be/_TTtN4frMEA) where each student has their "moment of fame". We have been doing this many years now and have a well-tested system to generate good results while training students in proper coding tools and style. We generate further enthusiasm by regularly doing joint conference papers with exceptional students. The admin is well known in the field and getting good references is further motivation.
 
 ### How will you get your students involved in your community during GSoC?
 
-Open, ongoing communication is held on a mailing list dedicated to that year's GSoC and Github provides further community chatter. Many of us attend the big vision conferences (pre and post Covid) over the summer (CVPR) and meetups are held there. There is an IRC channel for questions and comments as well as an active community email list together with a Q&A forum (very active, see https://answers.opencv.org/questions/  ) where we encourage students to ask and answer questions. All work, students and mentors are listed on an open page that stays "forever" so that they can find each other. We sometimes co-write papers with top students.
+Open, ongoing communication is held on a mailing list dedicated to that year's GSoC and Github provides further community chatter. Many of us attend the big vision conferences (pre and post Covid) over the summer (CVPR) and meetups are held there. There is an IRC channel for questions and comments as well as an active community email list together with a Q&A forum (very active, see https://forum.opencv.org/  ) where we encourage students to ask and answer questions. All work, students and mentors are listed on an open page that stays "forever" (for example, contributors are listed for each release https://opencv.org/opencv-4-5-5/ on the GSoC page for that year https://github.com/opencv/opencv/wiki/GSoC_2021) so that they can find each other. We sometimes co-write papers with top students.
  
 Mainly, students get and stay involved by actual contributed code and documentation. They are required to immediately create a pull request that grows and grows over the summer.
 
@@ -63,6 +63,7 @@ Yes were were a mentoring org
 
 | Year | Success | Total |
 |:----:|:-------:|:-----:|
+| 2021: | 13/    | 11;  |
 | 2020: | 14/     | 14;  |
 | 2019: | 8/      | 10;  |
 | 2017: | 14/     | 17;  |
@@ -115,6 +116,7 @@ And the releases:
 
 https://opencv.org/releases/, and recent change logs: https://github.com/opencv/opencv/wiki/ChangeLog, and meeting notes https://github.com/opencv/opencv/wiki/Meeting_notes). 
 We are used in virtually every university and every business that deals with computer vision.
+
 ------------------------------------------------------------------------
 
 OpenCV Profile:
