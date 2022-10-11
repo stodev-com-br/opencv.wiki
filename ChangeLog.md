@@ -2,6 +2,275 @@ OpenCV Change Logs
 ==================
 
 
+version:4.6.0
+-------------
+
+
+*June, 2022*
+
+The summer update for OpenCV 4.x has been released. 
+
+**Credits:**
+
+- OpenCV China team for the new hardware for CI Build Farm.
+- @alalek, @asenyaev, @fengyuentau for great work on OpenCV CI migration to Github Actions 
+
+
+**Highlights of this release**:
+
+- OpenCV project infrastructure migrating on GitHub Actions workflows for CI and release purposes
+
+- Added support for GCC 12, Clang 15
+
+- Added support for FFmpeg 5.0
+
+![](images/dnn.png)
+
+- DNN module [patches](https://github.com/opencv/opencv/pulls?q=is%3Apr+label%3A%22category%3A+dnn%22+merged%3A2021-12-26..2022-06-01):
+
+    - Improved layers / activations / supported more models:
+
+      - LSTM (+CUDA), resize (+ONNX13), Sign, Shrink, Reciprocal, depth2space, space2depth
+      - fixes in Reduce, Slice, Expand
+
+    - Disabled floating-point denormals processing [#21521](https://github.com/opencv/opencv/pull/21521)
+
+    - Changed layer names in ONNX importer to support "output" entities properly
+
+    - Added TIM-VX NPU backend support: https://github.com/opencv/opencv/wiki/TIM-VX-Backend-For-Running-OpenCV-On-NPU
+
+    - Added Softmax parameter to ClassificationModel
+
+    - Added audio speech recognition sample (C++) [#21458](https://github.com/opencv/opencv/pull/21458)
+
+    - Intel® Inference Engine backend ( [OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) ):
+
+      - added initial support for OpenVINO 2022.1 release
+      - removed support of legacy API (dropped since 2020.3)
+
+
+![](images/gapi.png)
+
+- G-API module:
+
+  - G-API framework:
+
+    - Introduced a Grayscale image format support for `cv::MediaFrame`: [#21511](https://github.com/opencv/opencv/pull/21511);
+    - Enabeled `.reshape()` support in the CPU backend: [#21669](https://github.com/opencv/opencv/pull/21669);
+    - Fixed possible hang in streaming execution mode with constant inputs: [#21567](https://github.com/opencv/opencv/pull/21567);
+    - Introduced proper error/exception propagation in the asynchronous streaming execution mode: [#21660](https://github.com/opencv/opencv/pull/21660);
+    - Fixed new stream event handling: [#21731](https://github.com/opencv/opencv/pull/21731).
+
+  - Fluid backend:
+
+    - Fixed horizontal pass in the Resize kernel, fixed Valgrind issues: [#21144](https://github.com/opencv/opencv/pull/21144);
+    - Extended Resize kernel with F32 version: [#21678](https://github.com/opencv/opencv/pull/21678), added AVX: [#21728](https://github.com/opencv/opencv/pull/21728).
+    - Enabled dynamic dispatch for Split4 kernel: [#21520](https://github.com/opencv/opencv/pull/21520);
+    - Enabled dynamic dispatch for Merge3 kernel: [#21529](https://github.com/opencv/opencv/pull/21529);
+    - Added a SIMD version for DivC kernel: [#21474](https://github.com/opencv/opencv/pull/21474);
+    - Added a SIMD version for DivRC kernel: [#21530](https://github.com/opencv/opencv/pull/21530);
+    - Enabled dynamic dispatch for Add kernel: [#21686](https://github.com/opencv/opencv/pull/21686);
+    - Enabled dynamic dispatch for Sub kernel: [#21746](https://github.com/opencv/opencv/pull/21746);
+    - Added a SIMD version for ConvertTo kernel: [#21777](https://github.com/opencv/opencv/pull/21777);
+    - Fixed kernel matrix size for Sobel kernel: [#21613](https://github.com/opencv/opencv/pull/21613).
+
+  - OpenCL backend:
+
+  - Intel® OpenVINO™ inference backend:
+
+    - Fixed NV12 format support for remote memory when OpenVINO™ remote context is used: [#21424](https://github.com/opencv/opencv/pull/21424).
+    - Implemented correct error handling in the backend: [#21579](https://github.com/opencv/opencv/pull/21579).
+    - Fixed ngraph warnings [#21362](https://github.com/opencv/opencv/pull/21362).
+
+  - OpenCV AI Kit backend:
+
+    - Introduced a new backend to program [OpenCV AI Kit](https://store.opencv.ai/collections/usb) boards via G-API. Currently the backend is in experimental state, but allows to build Camera+NN pipeline and supports heterogeneity (mixing with host-side code): [#20785](https://github.com/opencv/opencv/pull/20785), [#21504](https://github.com/opencv/opencv/pull/21504).
+
+  - Media integration:
+
+    - Enabled GPU inference with oneVPL and DirectX11 on Windows in Intel® OpenVINO™ inference backend: [#21232](https://github.com/opencv/opencv/pull/21232), [#21618](https://github.com/opencv/opencv/pull/21618), [#21658](https://github.com/opencv/opencv/pull/21658), [#21687](21687), [#21688](https://github.com/opencv/opencv/pull/21688). Now GPU textures decoded by oneVPL decoder can be preprocessed and inferred on GPU with no extra host processing.
+    - Enabled oneVPL support on Linux: [#21883](https://github.com/opencv/opencv/pull/21883).
+    - Extended GStreamer pipeline source with Grayscale image format support: [#21560](https://github.com/opencv/opencv/pull/21560).
+
+  - Python bindings:
+
+    - Exposed GStreamer pipeline source in Python bindings: [#20832](https://github.com/opencv/opencv/pull/20832).
+    - Fixed Python bindings for CudaBufferPool, cudacodec and cudastereo modules in OpenCV Contrib. 
+
+  - Samples:
+
+    - Introduced a pipeline modelling tool for cascaded model benchmarking: [#21477](https://github.com/opencv/opencv/pull/21477), [#21636](https://github.com/opencv/opencv/pull/21636), [#21719](https://github.com/opencv/opencv/pull/21719). The tool supports a declarative YAML-based config to describe pipelines with simulated pre-/post-processing. The tool collects and reports latency and throughput information for the modelled pipeline.
+
+  - Other changes and fixes:
+
+    - Moved `GKernelPackage` into `cv::` namespace by default, its `cv::gapi::` alias remain for compatibility: [#21318](https://github.com/opencv/opencv/pull/21318);
+    - Moved Resize kernel from core to imgproc kernel packages for CPU, OpenCL, and Fluid backends: [#21157](https://github.com/opencv/opencv/pull/21157). Also moved tests appropriately: [#21475](https://github.com/opencv/opencv/pull/21475);
+    - Avoided sporadic test failures in DivC: [#21626](https://github.com/opencv/opencv/pull/21626);
+    - Fixed 1D Mat handling in the framework: [#21782](https://github.com/opencv/opencv/pull/21782);
+    - Reduced the number of G-API generated accuracy tests: [#21909](https://github.com/opencv/opencv/pull/21909).
+
+
+![](images/github2.png)
+
+- And many other contributions, including:
+
+    - Support downloading 3rdparty resources from Gitcode & Gitlab-style mirrors [#21531](https://github.com/opencv/opencv/pull/21531)
+
+    - Added NEON support in builds for Windows on ARM [#21630](https://github.com/opencv/opencv/pull/21630)
+
+    - Add n-dimensional transpose to core [#21703](https://github.com/opencv/opencv/pull/21703)
+
+    - (opencv_contrib) Add Connected Components Labeling in CUDA [#3153](https://github.com/opencv/opencv_contrib/pull/3153)
+
+
+### Contributors
+
+<details>
+<summary>opencv (92 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.5..4.6.0
+    58  Alexander Alekhin
+    19  Andrey Senyaev
+    11  Suleyman TURKMEN
+    10  Anna Khakimova
+    10  Maksim Shabunin
+     9  rogday
+     8  Anatoliy Talamanov
+     7  Vadim Levin
+     7  Vincent Rabaud
+     6  Aleksei Trutnev
+     6  Sergey Ivanov
+     4  Victor
+     4  Yuantao Feng
+     4  Zihao Mu
+     3  Dmitry Budnikov
+     3  Kataev Victor
+     3  Kumataro
+     3  Pierre Chatelier
+     3  Trutnev Aleksei
+     3  berak
+     3  cudawarped
+     3  fengyuentau
+     2  Alexander Smorkalov
+     2  Alexey Smirnov
+     2  Christine Poerschke
+     2  HAN Liutong
+     2  Harvey
+     2  Lukas-Alexander Weber
+     2  OpenCV Developers
+     2  Smirnov Egor
+     2  Stefano Allegretti
+     2  Tsukasa Sugiura
+     2  Yulv-git
+     2  Yuriy Chernyshov
+     2  lamm45
+     2  luz paz
+     2  pkubaj
+     1  Alexander Conner
+     1  Alexander Panov
+     1  Anastasiya(Asya) Pronina
+     1  Artem Saratovtsev
+     1  Chen Jun
+     1  Christoph Rackwitz
+     1  David Fan
+     1  Ed Martin
+     1  Egor Smirnov
+     1  Giles Payne
+     1  Greg Fiumara
+     1  Guillaume Gigaud
+     1  Ilya Churaev
+     1  Ilya Lavrenov
+     1  Jan Polák
+     1  Jeremy Ephron
+     1  Joe Howse
+     1  Joona Heikkilä
+     1  Juan López Rubio
+     1  Julian Szigethy
+     1  KaurkerDevourer
+     1  LaurentBerger
+     1  Lukas Yoder
+     1  Manolis Lourakis
+     1  Martin Tůma
+     1  Maxim Pashchenkov
+     1  Namgoo Lee
+     1  Oguzhan Guclu
+     1  Pavel Rojtberg
+     1  Phil Ruffwind
+     1  Qingnan Duan
+     1  Ruslan Garnov
+     1  Sean McBride
+     1  Sergey
+     1  Sinitsina Maria
+     1  Stefan Brüns
+     1  Stefan Dragnev
+     1  Tatsuro Shibamura
+     1  Yash Singhal
+     1  Yusuke Kameda
+     1  Zach Lowry
+     1  Zhuo Zhang
+     1  dbudnikov
+     1  eplankin
+     1  h6197627
+     1  hellodoge
+     1  huangziqing
+     1  luzpaz
+     1  masa-iwm
+     1  mohawk2
+     1  shengwenxue
+     1  sivanov-work
+     1  xiong-jie-y
+     1  xiongzhen
+     1  zihaomu
+```
+
+</details>
+
+<details>
+<summary>opencv_contrib (23 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.5.5..4.6.0
+    11  cudawarped
+     6  Alexander Panov
+     5  Suleyman TURKMEN
+     4  Andrey Senyaev
+     3  AleksandrPanov
+     3  Alexander Alekhin
+     2  Pavel Rojtberg
+     2  Vincent Rabaud
+     1  Aditya Mehrotra
+     1  Aleksandr Panov
+     1  Alexander Smorkalov
+     1  Dan
+     1  Dan Oprea
+     1  Matti Jukola
+     1  Mitul Vekariya
+     1  Namgoo Lee
+     1  Ninh Huynh
+     1  Pranay Pandit
+     1  Simon Traub
+     1  Stefano Allegretti
+     1  huangziqing
+     1  leatherwang
+     1  مهدي شينون (Mehdi Chinoune)
+```
+
+</details>
+
+
+
+version:3.4.18
+--------------
+
+*June, 2022*
+
+OpenCV 3.4.18 has been released. Bug fixes, optimizations and other enhancements are propagated into OpenCV 4.6.0.
+
+Long-lived OpenCV 3.x release series is here since 2015. We are going to reduce support of 3.x branch in the future to move forward to OpenCV 5.0.
+
+
+
 version:4.5.5
 -------------
 

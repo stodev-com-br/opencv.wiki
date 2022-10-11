@@ -47,7 +47,7 @@ mv /path/to/aarch64_A311D_6.4.8/galcore.ko <found_galcore_path_in_usr_lib>
 sudo reboot # reboot to take effect
 ```
 
-## Compile OpenCV together with TIM-VX
+## Compile OpenCV together with TIM-VX (Highly Recommended)
 
 To compile OpenCV together with TIM-VX, all you need to do is adding a CMake option `-DWITH_TIMVX=ON`:
 ```bash
@@ -60,6 +60,7 @@ git clone https://github.com/opencv/opencv
 # Turn on OpenCV's Python interface: -D BUILD_opencv_python3=ON
 cmake -B opencv-build \
       -D CMAKE_BUILD_TYPE=RELEASE \
+      -D BUILD_opencv_gapi=OFF \
       -D CMAKE_INSTALL_PREFIX=opencv-install \
       -D WITH_TIMVX=ON opencv
 # NOTE: Make sure you see `TIMVX: YES` in the CMake output.
@@ -78,7 +79,7 @@ export VIVANTE_SDK_DIR=/path/to/<VIVANTE_SDK_path>
 ```
 
 
-## Compile OpenCV with TIM-VX library installed previously
+## Compile OpenCV with TIM-VX library installed previously (Not Recommended)
 
 You can try latest or a different version of TIM-VX with the following steps, but **note that latest TIM-VX may not work with OpenCV**.
 
@@ -88,18 +89,32 @@ cd /opt
 
 # Get source code
 git clone https://github.com/VeriSilicon/TIM-VX.git
+git checkout 68b5acb
 
 # Configure
 # x86_64 Linux
-cmake -B timvx-build \
-      -D BUILD_SHARED_LIBS=OFF TIM-VX
-# Khadas VIM3
-cmake -B timvx-build \
-      -D EXTERNAL_VIV_SDK=/opt/aarch64_A311D_6.4.8 \
-      -D BUILD_SHARED_LIBS=OFF TIM-VX
+cmake -B timvx-build TIM-VX
 
+# Khadas VIM3
+# Please modify this file at `./cmake/local_sdk.cmake`:
+# From line 11 to 17:
+# Make sure your file look like the following:
+#    ${EXTERNAL_VIV_SDK}/lib/libCLC.so
+#    ${EXTERNAL_VIV_SDK}/lib/libGAL.so
+#    ${EXTERNAL_VIV_SDK}/lib/libOpenVX.so
+#    ${EXTERNAL_VIV_SDK}/lib/libOpenVXU.so
+#    ${EXTERNAL_VIV_SDK}/lib/libVSC.so
+#    ${EXTERNAL_VIV_SDK}/lib/libArchModelSw.so
+#    ${EXTERNAL_VIV_SDK}/lib/libNNArchPerf.so)
+
+# After that, we continue to compile TIM-VX
+cmake -B timvx-build \
+      -D EXTERNAL_VIV_SDK=/opt/aarch64_A311D_6.4.8 TIM-VX
 # Compile
 cmake --build timvx-build --target install -j 8
+
+# Before the next step, to make sure your TIMVX is calling the correct lib, we do some necessary checks.
+ldd ./timvx-build/install/lib/libtim-vx.so # Make sure your `libtim-vx.so` has found all used library.
 ```
 
 ### Step2: Compile OpenCV with TimVX
@@ -116,6 +131,7 @@ git clone https://github.com/opencv/opencv
 cmake -B opencv-build \
       -D CMAKE_BUILD_TYPE=RELEASE \
       -D CMAKE_INSTALL_PREFIX=./install \
+      -D BUILD_opencv_gapi=OFF \
       -D WITH_TIMVX=ON \
       -D TIMVX_INSTALL_DIR=/opt/timvx-build/install \
       -D VIVANTE_SDK_DIR=/opt/aarch64_A311D_6.4.8 opencv
@@ -161,7 +177,7 @@ We have prepared some quantized models and demo code at OpenCV Zoo: https://gith
 Please set the right backend and quantized model path for the demo argument.
 
 ### C++ Example
-The example model is [Resnet Int8 Model](https://github.com/onnx/models/blob/main/vision/classification/resnet/model/resnet50-v1-12-int8.onnx).
+The example model is [Per-Tensor quantized Resnet Int8 Model](https://drive.google.com/file/d/11AiISuvk0AOvHKLH_lN6AAnp2Oho1ibD/view?usp=sharing).
 Some example image can be found at [this repo](https://github.com/EliSchwartz/imagenet-sample-images), and the label information can be found at [this repo](https://github.com/EliSchwartz/imagenet-sample-images).
 ```c++
 #include <iostream>
@@ -227,13 +243,11 @@ Then run `cmake --build $opencv_build --target install -j 8` to re-build OpenCV.
 
 ### Q2: How do I install the built Python interface of OpenCV?
 
-By default, you can locate the OpenCV's Python interface `cv2.x.so` under `$opencv_build/install/lib/python3.8/site-packages/cv2/python-3.8` once compilation is finished.
-
-You may create a symbolic link to `cv2.x.so` under python3's package directory. For example,
+You can find a directory named `python_loader` in `/opt/opencv-build` if python3 interface option is on. Add the path to `python_loader` to `PYTHONPATH` to import opencv in python3:
 ```bash
-# '/usr/lib/python3/dist-packages/cv2.so': you will need to find your own location to replace in your system
-ln -sf ${opencv}/build/install/lib/python3.8/site-packages/cv2/python-3.8/cv2.cpython-38-aarch64-linux-gnu.so /usr/lib/python3/dist-packages/cv2.so
+export PYTHONPATH=/opt/opencv-build/python_loader:$PYTHONPATH
 ```
+Add this line to the end of your `~/.bashrc` or `~/.zshrc` if you want it taking effects every time you start a new session.
 
 OpenCV should be ready for Python:
 ```bash

@@ -62,7 +62,7 @@ cmake /path-to-opencv -DPlaidML2_DIR=path-to-miniconda3/share/plaidml2 -DWITH_PL
  $ git checkout v1.5.1
  $ git submodule update --init
  $ ./build.sh --config Release --build_shared_lib --parallel \
- $     --cmake_extra_defines CMAKE_INSTALL_PREFIX=install
+ $     --cmake_extra_defines CMAKE_INSTALL_PREFIX=/path-to-install-dir
  $ cd build/Linux/Release
  $ make install
 ```
@@ -175,6 +175,16 @@ example_gapi_onevpl_infer_single_roi  <...> --source_device=GPU --preproc_device
 ```bash
 example_gapi_onevpl_infer_single_roi  <...> --source_device=GPU --preproc_device=GPU --facem=GPU
 ```
+
+## Building with OpenCV AI Kit support
+* Get `Luxonis DepthAI library` from https://github.com/luxonis/depthai-core
+* Build it according to instructions on their repository's readme
+* Build G-API with OpenCV AI Kit support:
+```bash
+cmake /path-to-opencv -DWITH_OAK=ON -Ddepthai_DIR=/path/to/depthai/library
+```
+
+*Note*: currently OpenCV AI backend is rather limited in terms of covering DepthAI's functionality. See G-API's samples for usage examples (e.g. [OpenCV AI Kit inference](https://github.com/opencv/opencv/blob/4.x/modules/gapi/samples/oak_basic_infer.cpp) and [Getting video from OpenCV AI Kit device](https://github.com/opencv/opencv/blob/4.x/modules/gapi/samples/oak_copy.cpp)).
 
 Testing G-API
 =============
