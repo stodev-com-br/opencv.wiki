@@ -1,3 +1,10 @@
+## 📢 News
+
+- [Mar. 14, 2023] 🐛 Fixed some bugs and added some new features to support most of the models in opencv_zoo. **This patch will be released along with 4.8.0**. Build from source with latest code to experience latest features. [PR#23319](https://github.com/opencv/opencv/pull/23319).
+- [Dec. 28, 2022] 🎉 We released OpenCV 4.7.0 with CANN backend! [PR#22634](https://github.com/opencv/opencv/pull/22634).
+
+---
+
 CANN (Compute Architecture of Neural Networks), developped by Huawei, is a heterogeneous computing architecture for AI. With CANN backend in OpenCV DNN, you can run your AI models on the Ascend NPU. Learn more about Ascend NPU and the CANN library from [en_doc](https://www.hiascend.com/document), [cn_doc](https://www.hiascend.com/zh/document). ***Please note that OpenCV DNN supports CANN backend on Ascend 310 for now***.
 
 To use OpenCV DNN with CANN backend, read the following sections:
@@ -33,7 +40,7 @@ export PATH=/usr/local/python3.7.5/bin:$PATH
 ## Install CANN
 
 Download `Ascend-cann-toolkit_{version}_{platform}.run` from https://www.hiascend.com/software/cann/community-history.
-- `version >= 5.1.RC1.alpha005` is recommanded and tested by us.
+- `version >= 5.1.RC2.alpha008` is recommanded and tested by us.
 - Choose your platform. `linux-x86` and `linux-aarch64` are supported.
 
 Follow instructions from this page ([CN](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/51RC1alpha005/softwareinstall/instg/atlasdeploy_03_0018.html), [EN](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/51RC1alphaX/softwareinstall/instg/atlasdeploy_03_0018.html)) to install the CANN library. The links to the instruction page is for **version 5.1.RC1.alpha005**. You could switch to your specific version by clicking the top-left drop-down menu.

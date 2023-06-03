@@ -10,41 +10,6 @@ version:4.7.0
 
 New Year's update for OpenCV 4.x has been released.
 
-
-**Highlights of this release**:
-
-DNN:
-- New ONNX layers: Scatter and ScatterND, Tile, ReduceL1, ReduceMin and more.
-- Signinficant performance optimization for convolutions. Winograd algoritm implementation.
-- Element-wise operation (add, sub, mul, div, ...): Broadcasting.
-- OpenVino 2022.1 support.
-- CANN backend support.
-
-Algorithms:
-- ArUco markers and April tags support including ChAruco and diamond boards detection and calibration.
-- QR code detection and decoding quality imrovement. Alignment markers support. Benchmark for QR codes: [link](https://github.com/opencv/opencv_benchmarks/tree/develop/python_benchmarks/qr_codes)
-- Nanotrack v2 tracker based on neural networks.
-- Stackblur algoruthm implementation.
-
-
-Multimedia:
-- FFmpeg 5.x support.
-- CUDA 12.0 support. Hardware accelerated video codecs support on NVIDIA platforms with modern Video Codec SDK (NVCUVID and NVENCODEAPI).
-- CV_16UC1 read/write video support with FFmpeg.
-- Orientation meta support on Mac with native media API.
-- New iterator-based API for multi-page image formats.
-- libSPNG support for PNG format.
-- SIMD acceleration for self-built libJPEG-Turbo
-- H264/H265 support on Android. Multiple fixes for video decoder, endcoder and camera memory layout.
-
-
-G-API
-- Exposed all core APIs to Python, including stateful kernels.
-
-Optimization:
-- New universal intrinsics backend for scalable vector instructions. The first scalable implementation for RISC-V RVV 1.0.
-- 
-
 ![](images/dnn.png)
 
 - DNN module [patches](https://github.com/opencv/opencv/pulls?q=is%3Apr+label%3A%22category%3A+dnn%22+merged%3A2022-06-07..2022-12-25):
@@ -55,30 +20,80 @@ Optimization:
 
       - Fixes in Slice (support negative step [#22898](https://github.com/opencv/opencv/pull/22898))
       - Support some reduce layers of ONNX [#21601](https://github.com/opencv/opencv/pull/21601)
-
+      - Support for Tile layer [#22809](https://github.com/opencv/opencv/pull/22809)
     - Added CANN backend support [#22634](https://github.com/opencv/opencv/pull/22634). Link to the manual:  https://github.com/opencv/opencv/wiki/Huawei-CANN-Backend.
 
     - Added bacthed NMS for multi-class object detection [#22857](https://github.com/opencv/opencv/pull/22857)
     - Accelerating convolution, especially for ARM CPU. [#21910](https://github.com/opencv/opencv/pull/21910) and [#22905](https://github.com/opencv/opencv/pull/22905)
     - Winograd's convolution optimization
+    - Nanotrack v2 tracker based on neural networks.
 
 
 ![](images/gapi.png)
 
 - G-API module:
 
-  - TBD
+  - G-API framework:
 
+    - Slightly refactored G-API executor class hierarchy for the future extensibility: [#22451](https://github.com/opencv/opencv/pull/22451);
+
+  - OpenCL backend:
+
+    - Introduced zero-copy path from oneVPL surfaces to OpenCL/GPU memory buffers in the OpenCL backend: [#22559](https://github.com/opencv/opencv/pull/22559);
+
+  - Intel® OpenVINO™ inference backend:
+
+    - Enabled asynchronous infer requests in the OpenVINO NN backend: [#22588](https://github.com/opencv/opencv/pull/22588).
+
+  - Media integration:
+
+    - Added tests and samples for oneVPL VAAPI (Linux) backend: [#22212](https://github.com/opencv/opencv/pull/22212);
+    - Fixed various issues with oneVPL build on Windows and Linux: [#22393](https://github.com/opencv/opencv/pull/22393), [#22456](https://github.com/opencv/opencv/pull/22456), [#22462](https://github.com/opencv/opencv/pull/22462);
+
+  - Python bindings:
+
+    - Exposed Stateful Kernels in Python: [#22037](https://github.com/opencv/opencv/pull/22037);
+    - Exposed ONNX Runtime NN backend in Python: [#22017](https://github.com/opencv/opencv/pull/22017);
+    - Exposed all `core` and `imgproc` G-API operations in Python: [#22494](https://github.com/opencv/opencv/pull/22494), [#22735](https://github.com/opencv/opencv/pull/22735);
+
+  - Samples:
+
+    - Various updates to the G-API Pipeline Modelling tool: [#22518](https://github.com/opencv/opencv/pull/22518), [#22583](https://github.com/opencv/opencv/pull/22583);
+
+  - Other changes and fixes:
+
+    - Updated ADE (the core internal graph library) to version 0.1.2a: [#22432](https://github.com/opencv/opencv/pull/22432);
+    - Fixed various build warnings: [#22935](https://github.com/opencv/opencv/pull/22935), and issues: [#22712](https://github.com/opencv/opencv/pull/22712);
+
+- Objdetect module:
+
+  - ArUco markers and April tags support including ChAruco and diamond boards detection and calibration [#22986](https://github.com/opencv/opencv/pull/22986).
+  - QR code detection and decoding quality imrovement [22695](https://github.com/opencv/opencv/pull/22695), [22659](https://github.com/opencv/opencv/pull/22659). Alignment markers support [22891](https://github.com/opencv/opencv/pull/22891).
+  - Benchmark for QR codes: [link](https://github.com/opencv/opencv_benchmarks/tree/develop/python_benchmarks/qr_codes).
+
+- Core module:
+
+  - New universal intrinsics backend for scalable vector instructions. The first scalable implementation for RISC-V RVV 1.0 [#22179](https://github.com/opencv/opencv/pull/22179).
+  - N-dimensional flip [#22898](https://github.com/opencv/opencv/pull/22898)
+  - CUDA 12.0 support.
+
+- Imgproc module:
+  - Add StackBlur for imgproc [#20379](https://github.com/opencv/opencv/pull/20379)
+  - Various performance optimizations
+
+- Multimedia:
+  - FFmpeg 5.x support.
+  - Hardware accelerated video codecs support on NVIDIA platforms with modern Video Codec SDK (NVCUVID and NVENCODEAPI).
+  - CV_16UC1 read/write video support with FFmpeg.
+  - Orientation meta support on Mac with native media API.
+  - New iterator-based API for multi-page image formats.
+  - libSPNG support for PNG format.
+  - SIMD acceleration for self-built libJPEG-Turbo
+  - H264/H265 support on Android. Multiple fixes for video decoder, endcoder and camera memory layout.
 
 ![](images/github2.png)
 
-- And many other contributions:
-
-    - Added n-dimensional flip to core [#22898](https://github.com/opencv/opencv/pull/22898)
-    - Add StackBlur for imgproc [#20379](https://github.com/opencv/opencv/pull/20379)
-
-    - TBD
-
+- And many other contributions!
 
 ### Contributors
 
@@ -259,12 +274,12 @@ version:4.6.0
 
 *June, 2022*
 
-The summer update for OpenCV 4.x has been released. 
+The summer update for OpenCV 4.x has been released.
 
 **Credits:**
 
 - OpenCV China team for the new hardware for CI Build Farm.
-- @alalek, @asenyaev, @fengyuentau for great work on OpenCV CI migration to Github Actions 
+- @alalek, @asenyaev, @fengyuentau for great work on OpenCV CI migration to Github Actions
 
 
 **Highlights of this release**:
@@ -346,7 +361,7 @@ The summer update for OpenCV 4.x has been released.
   - Python bindings:
 
     - Exposed GStreamer pipeline source in Python bindings: [#20832](https://github.com/opencv/opencv/pull/20832).
-    - Fixed Python bindings for CudaBufferPool, cudacodec and cudastereo modules in OpenCV Contrib. 
+    - Fixed Python bindings for CudaBufferPool, cudacodec and cudastereo modules in OpenCV Contrib.
 
   - Samples:
 
