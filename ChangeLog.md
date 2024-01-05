@@ -1,6 +1,154 @@
 OpenCV Change Logs
 ==================
 
+version:4.9.0
+-------------
+
+*December, 2023*
+
+New Year's update for OpenCV 4.x has been released. The release also includes [OpenCV Model Zoo](https://github.com/opencv/opencv_zoo/tree/4.9.0).
+
+- Core Module:
+
+    - [#23965](https://github.com/opencv/opencv/pull/23965) added `cv::broadcast`
+    - [#24163](https://github.com/opencv/opencv/issues/24163) Fixed several rounding issues on ARM platform
+    - [#24420](https://github.com/opencv/opencv/pull/24420) added detection & dispatching of some modern NEON instructions (NEON_FP16, NEON_BF16)
+    - [#23929](https://github.com/opencv/opencv/pull/23929) added optimization for LoongArch 128-bit vector, detection & dispatching of LoongArch
+
+![](images/dnn.png)
+- DNN module [patches](https://github.com/opencv/opencv/pulls?q=is%3Apr+label%3A%22category%3A+dnn%22+merged%3A2023-06-25..2023-12-28+):
+    - Experimental transformers support
+    - [#24476](https://github.com/opencv/opencv/pull/24476) ONNX Attention layer support
+    - [#24037](https://github.com/opencv/opencv/pull/24037) ONNX Einsum layer support
+    - [#23987](https://github.com/opencv/opencv/pull/23987) OpenVINO backend for INT8 models
+    - [#24092](https://github.com/opencv/opencv/pull/24092) ONNX Gather Elements layer
+    - [#24378](https://github.com/opencv/opencv/pull/24378) ONNX InstanceNorm layer
+    - [#24295](https://github.com/opencv/opencv/pull/24295) better support of ONNX Expand layer with `cv::broadcast`
+    - [#24463](https://github.com/opencv/opencv/pull/24463) [#24577](https://github.com/opencv/opencv/pull/24577) [#24483](https://github.com/opencv/opencv/pull/24483) Improved DNN graph fusion with shared nodes and commutative operations
+    - [#23897](https://github.com/opencv/opencv/pull/23897) [#24694](https://github.com/opencv/opencv/pull/24694) [#24509](https://github.com/opencv/opencv/pull/24509) New fastGEMM implementation and several layers on top of it
+    - [#23654](https://github.com/opencv/opencv/pull/23654) Winograd fp16 optimizations on ARM
+    - Tests and multiple fixes for Yolo family models support
+    - New layers support and bug fixes in CUDA backend: GEMM, Gelu, Add
+    - [#24462](https://github.com/opencv/opencv/pull/24462) CANN backend: bug fix, support HardSwish, LayerNormalization and InstanceNormalization
+    - [#24552](https://github.com/opencv/opencv/pull/24552) LayerNormalization: support OpenVINO, OpenCL and CUDA backend.
+
+![](images/gapi.png)
+
+- G-API module:
+
+  - Intel® OpenVINO™ DL inference backend:
+
+    - [#24584](https://github.com/opencv/opencv/pull/24584) Introduced "inferenence only" ("benchmark") mode in the OV2.0 backend.
+    - [#24658](https://github.com/opencv/opencv/pull/24658) Fixed model layout setting issue in the OV2.0 backend.
+    - [#24615](https://github.com/opencv/opencv/pull/24615) Fixed/relaxed various asserts in the OV2.0 backend.
+
+  - Microsoft® ONNX Runtime DL inference backend:
+
+    - [#24024](https://github.com/opencv/opencv/pull/24024) Introduced OpenVINO™ execution provider (EP) support for the ONNX RT DL backend.
+    - [#24045](https://github.com/opencv/opencv/pull/24045) [#24060](https://github.com/opencv/opencv/pull/24060) Introduced Microsoft® DirectML execution provider (EP) support for the ONNX RT DL backend.
+    - [#24059](https://github.com/opencv/opencv/pull/24059) Introduced NVIDIA® CUDA® and TensorRT execution provider (EP) support for the ONNX RT DL backend.
+    - [#24068](https://github.com/opencv/opencv/pull/24068) Introduced Apple® CoreML execution provider (EP) support for the ONNX RT DL backend.
+
+  - Core and image processing functionality:
+
+    - [#24324](https://github.com/opencv/opencv/pull/24324) [#24371](https://github.com/opencv/opencv/pullo/24371) Fluid kernels were rewritten to new universal intrinsics. Thanks for this contribution!
+
+  - Streaming and video functionality:
+
+    - [#24178](https://github.com/opencv/opencv/pull/24178) Introduced a `QueueSource`: an alternative way to manually push input frames to the G-API pipeline in the streaming mode.
+    - [#24224](https://github.com/opencv/opencv/pull/24224) Introduced VAS Object Tracker (OT) for the various video analytics scenarios.
+
+  - Python bindings:
+
+    - [#24576](https://github.com/opencv/opencv/pull/24576) Exposed VAS OT in G-API Python bindings.
+
+  - Other changes and fixes:
+
+    - [#24160](https://github.com/opencv/opencv/pull/24160) Updated ADE (the G-API's graph library) to the latest version.
+    - [#23904](https://github.com/opencv/opencv/pull/23904) [#23109](https://github.com/opencv/opencv/pull/23109) [#24434](https://github.com/opencv/opencv/pull/24434) Various code clean-ups and warning fixes.
+
+![](images/opencv_qr-code_small.png)
+
+- Objdetect module:
+
+    - [#24299](https://github.com/opencv/opencv/pull/24299) Implemented own QR code decoder as replacement for QUIRC library
+    - [#24364](https://github.com/opencv/opencv/pull/24364) Bug fixes in QR code encoder version estimation
+    - [#24355](https://github.com/opencv/opencv/pull/24355) More accurate Aruco marker corner refinement with dynamic window
+    - [#24479](https://github.com/opencv/opencv/pull/24479) Fixed contour filtering in ArUco
+    - [#24598](https://github.com/opencv/opencv/pull/24598) QR code detection sample for Android
+    - Multiple local bug fixes and documentation update for Aruco makers, Charuco boards and QR codes.
+
+- Video:
+
+    - [#24201](https://github.com/opencv/opencv/pull/24201) Google Summer of Code: added a new object tracking API `TrackerVit` for a vision transformer-based [VitTrack](https://github.com/opencv/opencv_zoo/tree/main/models/object_tracking_vittrack). This work is done by LIU Pengyu.
+
+- VideoIO:
+
+    - [#24363](https://github.com/opencv/opencv/pull/24363) videoio: Add raw encoded video stream encapsulation to cv::VideoWriter with CAP_FFMPEG
+    - [#24243](https://github.com/opencv/opencv/pull/24243) Fix GStreamer backend with manual pipelines.
+
+- Calibration module:
+
+    - Multiple fixes and improvements chess board calibration rig detector.
+    - [#23025](https://github.com/opencv/opencv/pull/23025) calibrateCamera throws exception, if calibration system is underconstrained.
+    - [#24482](https://github.com/opencv/opencv/issues/24482) Fixed bug in findEssentialMat with USAC
+    - [#24527](https://github.com/opencv/opencv/pull/24527) Fixed out-of-image access in `cv::cornerSubPix`
+    - [#23607](https://github.com/opencv/opencv/pull/23607) Fixed crash in ap3p
+    - [#24035](https://github.com/opencv/opencv/pull/24035) Fixed stereoRectify image boundaries
+    - [#24211](https://github.com/opencv/opencv/pull/24211) Fixed "use after free" issue in essential_solver.cpp
+
+- Python Bindings:
+
+    - [#24023](https://github.com/opencv/opencv/pull/24023), [#24022](https://github.com/opencv/opencv/pull/24022), [#23910](https://github.com/opencv/opencv/issues/23910) Added type stub generation for missed types and manually wrapped types.
+    - [#24026](https://github.com/opencv/opencv/pull/24026) Added read-only flag handling for Numpy arrays.
+    - [#24028](https://github.com/opencv/opencv/pull/24028) Fixed exception handling and bindings for in module.
+    - [#23958](https://github.com/opencv/opencv/pull/23958) Improved error messages in Numpy array type handling.
+    - [#24468](https://github.com/opencv/opencv/pull/24468) Fixed constructors documentation in Python.
+
+- Android:
+    - New Android Archive Package (AAR) distrubuted with [Maven Central](https://central.sonatype.com/artifact/org.opencv/opencv/overview)
+    - Finally removed API for OpenCV manager. `OpenCVLoader.initLocal()` should be used to initialize OpenCV.
+    - New Android samples: QR code detector, video IO sample. DNN and Face Detector samples refresh.
+    - Switch to Gradle 7.6.3, modern Android tools.
+
+- Platforms and hardware Support:
+
+    - [#23021](https://github.com/opencv/opencv/pull/23021) Experimental CUDA support as first class language in CMake
+    - [#24136](https://github.com/opencv/opencv/pull/24136) Added experimental support for Apple VisionOS platform
+    - [#24666](https://github.com/opencv/opencv/pull/24666) Add support Orbbec Gemini2 and Gemini2 XL camera
+    - [#24098](https://github.com/opencv/opencv/pull/24098) Fix fullscreen behavior on macOS
+
+- Other:
+
+    - TBD
+    - OpenCV Summer of Code: semi-automated refactoring across [multiple pull requests](https://github.com/opencv/opencv/pulls?q=is%3Apr+author%3Ahanliutong+milestone%3A4.9.0) by HAN Liutong made our CPU-optimized code compatible with SIMD with variable vector length (RISC-V RVV)
+
+### Contributors
+
+<details>
+<summary>opencv (TBD contributors)</summary>
+
+```
+git shortlog --no-merges -ns 4.8.1..4.9.0
+    ...
+```
+
+</details>
+
+version:4.8.1
+-------------
+
+
+*September, 2023*
+
+Security release.
+
+Changes:
+
+- WebP security update for [CVE-2023-4863](https://nvd.nist.gov/vuln/detail/CVE-2023-4863)
+- Depthwise convolution 5x5 performance regression fix ([#23941](https://github.com/opencv/opencv/issues/23941)).
+
+
 version:4.8.0
 -------------
 

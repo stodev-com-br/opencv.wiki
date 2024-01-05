@@ -1,21 +1,32 @@
 Note: This page is currently brainstormed. The idea of this page is to collect ideas and issues to address to refine G-API for the OpenCV 5.0 release.
 
+Note(2): This page is now a list of linked features or discussions. Please follow the link for details.
+
 ## How we see G-API in 5.0
 
-- Dmitry - Python becomes interface #️⃣1️⃣
-  - **pip-installable**, with dynamically loadable options when available (e.g., onnx runtime, gstreamer, openvino)
-  - Well-documented (GSoC on tutorials in ongoing)
-  - Tolik - Extensible in Python, including for Sources (e.g. to extend on audio/speech scenarios)
-  - Tolik - Expose operation functions (API)
-  - Tolik - Expose Operations as types - to make them implementable in Python.
-    - Examples: use PIL resize as part of pipeline
-  - Tolik - Refine API, how easy it is to use?
-    - Example: GInferInputs versus a Python dict
+### Core functionality
+
 - Tolik - High-order constructs (conditions and loops)
   - Can retire infer-list and infer-2 if implemented well. Also can work faster with more precise pipelining
 - Tolik - TBB executor. Useful for latency case
 - Dmitry - Streaming executor
   - Utilizes lots of threads, can be redesigned to use a limited thread pool
+
+### Python
+
+Python should become a first-class interface to G-API:
+- 🔲 Full-featured [**pip package**](https://github.com/orgs/g-api-org/discussions/4), with dynamically loadable options when available (e.g., onnx runtime, gstreamer, openvino).
+- 🔲 Well-documented:
+  - ✅ [GSoC'23](https://github.com/opencv/opencv/wiki/GSoC_2023#idea-g-api-a-complete-python-tutorial) project on G-API Jupyter Notebooks is [now complete](https://github.com/g-api-org/tutorials-py/pull/1).
+  - 🔲 Need to wrap up the repo in 5.0 timeframe and import notebooks into OpenCV Documentation.
+- 🔲 Extensible:
+  - 🔲 [Expose Operations as types](https://github.com/orgs/g-api-org/discussions/5).
+  - 🔲 [Expose Operation wrappers](https://github.com/orgs/g-api-org/discussions/6).
+  - ☑️ Allow new input sources in Python, for a better Python inter-operability:
+    - ❌ [GSoC'23](https://github.com/opencv/opencv/wiki/GSoC_2023#idea-g-api-implement-custom-stream-sources-in-python) wasn't success;
+    - ☑️ Can be substituted with [`QueueInput`](https://github.com/opencv/opencv/pull/24178) interface for data and use-case of any type, if wrapped in Python.
+- 🔲 Refined:
+  - 🔲 [Inference API](https://github.com/orgs/g-api-org/discussions/7)
 
 ## What we miss
 
@@ -35,6 +46,7 @@ Note: This page is currently brainstormed. The idea of this page is to collect i
   - Dmitry - should be controllable (an option), as it may alter the "multi-context" cases.
   - Tolik - the input data precision may cause a new instance to be initiated.
 - Tolik - Support modern iterative topologies (infer using its own results from past iteration). Like Stable Diffusion. May be implemented as "high order constructs" (see above).
+- Dmitry - DL Model introspection https://github.com/orgs/g-api-org/discussions/3
 
 ### Operations
 
@@ -69,10 +81,12 @@ Note: This page is currently brainstormed. The idea of this page is to collect i
 - Tolik - Need to fix Python bindings for Python 3.7+ - fails on Windows. Applies to OpenCV in general, but we're affected most.
 - Dmitry - Test time. Unit tests for G-API run longer than for all other modules (e.g. 5m against 1-2m on the Github Actions Ubuntu machines). Need to revise test scope and tested configurations.
 - Dmitry - Performance tests. Need to be revised and restructured for a better reporting.
+- Dmitry - exception handling: the non-template `util::throw_error(std::runtime_error(..))` should go!
 
 ## What we'd like to remove
 
 - Dmitry - async API, as it is just a wrapper over regular synchronous API, not actively used, but causes issues time to time. Instead, Streaming mode can be extended to support queue-like push-pop interface which will be asynchronous in its sense.
+- Dmitry - PlaidML backend - no longer needed.
 
 ## Beyond 5.0
 
