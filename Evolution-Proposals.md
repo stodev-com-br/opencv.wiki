@@ -13,7 +13,7 @@ The pool of evolution proposals can then be used to plan GSoC projects, as the l
 * [OE-2 - OpenCV 2.x Maintainance](OE-2.-OpenCV-2)
 * [OE-3 - OpenCV 3.x Maintainance](OE-3.-OpenCV-3)
 * [OE-4 - OpenCV 4.0 Maintainance](OE-4.-OpenCV-4)
-* (In Progress) [OE-5 - OpenCV 5.0](OE-5.-OpenCV-5)
+* (**[In Progress](https://github.com/orgs/opencv/projects/1)**) [OE-5 - OpenCV 5.0](OE-5.-OpenCV-5)
 * OE-6 to OE-9 are reserved for OpenCV 6.0 to 9.0
 * (DONE) ~~[OE-10 - FP16 Support](OE-10.-FP16)~~
 * [OE-11 - Add Logging](OE-11.-Logging)
@@ -25,7 +25,7 @@ The pool of evolution proposals can then be used to plan GSoC projects, as the l
 * [OE-17 - New Filter Engine](OE-17.-New-Filter-Engine)
 * [OE-18 - Optflow Module](OE-18.-Module-Optflow)
 * [OE-19 - Stereo Module](OE-19.-Module-Stereo)
-* [OE-20 - Calibration Module](OE-20.-Module-Calibration)
+* (In Progress: 5.0) [OE-20 - Calibration Module](OE-20.-Module-Calibration)
 * (In Progress) [OE-21 - Tracking API](OE-21.-Tracking-API)
 * (In Progress) [OE-22 - Point Cloud Module](OE-22.-Module-Point-Cloud)
 * (DONE) ~~[OE-23 - Graph API Module](OE-23.-Module-GAPI)~~
